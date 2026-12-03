@@ -1,0 +1,1943 @@
+<style>
+@font-face { font-family: "AMC Bebas"; src: url(assets/bebas-neue-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "AMC Roboto"; src: url(assets/roboto-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BSN Arvo"; src: url(assets/arvo-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "BSN Lato"; src: url(assets/lato-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BSN Lato"; src: url(assets/lato-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "AMC Roboto"; src: url(assets/roboto-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+.amc {
+  --amc-slate: #57778a; --amc-cool: #6a9db2; --amc-navy: #041e42; --amc-gold: #ffc72c;
+  --amc-head: "AMC Bebas", "Bebas Neue", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --amc-body: "AMC Roboto", Roboto, var(--font-anthropic-sans), system-ui, sans-serif;
+  --amc-ink: var(--color-fg);
+  --amc-accent-text: #3f5e70;
+  font-family: var(--amc-body);
+  color: var(--amc-ink);
+  display: flex; flex-direction: column; gap: var(--cds-gap-xl);
+}
+@media (prefers-color-scheme: dark) { .amc { --amc-accent-text: #9cc3d4; } }
+:root[data-theme="dark"] .amc { --amc-accent-text: #9cc3d4; }
+:root[data-theme="light"] .amc { --amc-accent-text: #3f5e70; }
+
+.amc-hero { position: relative; overflow: hidden; background: var(--amc-navy); color: #fff; border-radius: var(--cds-radius); padding: var(--cds-pad-xl) var(--cds-pad-xl) 0; }
+.amc-hero-top { display: flex; align-items: center; gap: var(--cds-gap-lg); flex-wrap: wrap; position: relative; z-index: 1; }
+.amc-logo { height: 64px; width: auto; max-width: 40%; }
+.amc-eyebrow { font-family: var(--amc-head); letter-spacing: 0.08em; font-size: 1.05rem; color: var(--amc-gold); margin: 0; }
+.amc-title { font-family: var(--amc-head); font-weight: 400; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; margin: 2px 0 6px; letter-spacing: 0.02em; color: #fff; }
+.amc-sub { margin: 0; color: #d6e3ea; font-size: var(--cds-font-size-body); max-width: 60ch; }
+.amc-ridge { display: block; width: 100%; height: 70px; margin-top: var(--cds-gap-lg); }
+.amc-goldline { height: 4px; background: var(--amc-gold); margin: 0 calc(-1 * var(--cds-pad-xl)); }
+
+.amc-range { display: flex; flex-wrap: wrap; align-items: end; gap: var(--cds-gap-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-left: 4px solid var(--amc-gold); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); }
+.amc-range-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: end; }
+.amc-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.amc-field input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; }
+.amc-range-note { flex: 1 1 220px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.amc-range-label { font-weight: 500; color: var(--color-fg); }
+
+.amc-h2 { display: inline-block; align-self: flex-start; font-family: var(--amc-head); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.04em; line-height: 1; color: #fff; background: var(--amc-slate); padding: 8px 14px 4px; margin: 0; border-radius: 2px; }
+.amc-h3 { font-family: var(--amc-head); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--amc-accent-text); margin: 0 0 var(--cds-gap-sm); }
+.amc-section { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.amc-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-md); }
+.amc-src { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.amc-lede { font-size: var(--cds-font-size-heading); line-height: 1.4; margin: 0; max-width: 70ch; }
+
+.amc-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--cds-gap-lg); }
+.amc-group { background: var(--color-panel); border: 1px solid var(--color-border-line); border-top: 4px solid var(--amc-slate); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+.amc-group-title { font-family: var(--amc-head); font-size: 1.3rem; letter-spacing: 0.05em; color: var(--amc-accent-text); margin: 0; }
+.amc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-md) var(--cds-gap-lg); }
+.amc-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.amc-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.amc-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; min-height: 1.2em; }
+.amc-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+.amc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--cds-gap-lg); }
+.amc-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.amc-card p { margin: 0; }
+
+.amc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.amc-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--cds-gap-sm); align-items: baseline; line-height: 1.5; }
+.amc-tag { font-family: var(--amc-head); letter-spacing: 0.06em; font-size: 0.95rem; color: #fff; background: var(--amc-slate); border-radius: 2px; padding: 1px 7px 0; min-width: 4.2em; text-align: center; }
+.amc-tag[data-area="Email"] { background: var(--amc-cool); }
+.amc-tag[data-area="Social"] { background: var(--amc-navy); }
+.amc-tag[data-area="Data"] { background: #8a8f94; }
+.amc-actions { margin: 0; padding: 0; list-style: none; counter-reset: act; display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+.amc-actions li { counter-increment: act; display: grid; grid-template-columns: 2.2em 1fr; gap: var(--cds-gap-sm); align-items: start; line-height: 1.5; }
+.amc-actions li::before { content: counter(act); font-family: var(--amc-head); font-size: 1.5rem; line-height: 1.1; color: var(--amc-navy); background: var(--amc-gold); border-radius: 50%; width: 1.6em; height: 1.6em; display: flex; align-items: center; justify-content: center; padding-top: 2px; box-sizing: border-box; }
+.amc-actions b, .amc-list b { font-weight: 500; }
+.amc-num { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.amc-chart { position: relative; width: 100%; min-height: 220px; }
+.amc-chart svg { display: block; width: 100%; overflow: visible; }
+.amc-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--amc-body); }
+.amc-chart .domain, .amc-chart .tick line { stroke: var(--cds-chart-axis); }
+.amc-chart .grid line { stroke: var(--cds-chart-grid); }
+.amc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 9px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; z-index: 2; }
+.amc-tip span { color: var(--cds-text-secondary); }
+.amc-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.amc-legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.amc-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); padding: var(--cds-pad-md) 0; }
+.amc-error { color: var(--color-bad); }
+
+.amc-tablewrap { overflow-x: auto; }
+.amc-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.amc-table th { text-align: left; font-weight: 500; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-bottom: 2px solid var(--amc-slate); padding: 6px 8px; white-space: nowrap; }
+.amc-table td { border-bottom: 1px solid var(--color-border-line); padding: 7px 8px; vertical-align: top; }
+.amc-table .r { text-align: right; }
+.amc-table td.amc-wrap { min-width: 14em; max-width: 30em; }
+.amc-badge { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: 500; padding: 0 6px; border-radius: 2px; }
+.amc-badge.top { background: var(--amc-gold); color: var(--amc-navy); }
+.amc-badge.bottom { background: var(--color-border-line); color: var(--color-fg); }
+
+.amc-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.amc-foot summary { cursor: pointer; font-weight: 500; color: var(--color-fg); }
+.amc-foot dl { display: grid; grid-template-columns: minmax(8em, max-content) 1fr; gap: 6px 14px; margin: var(--cds-gap-md) 0 0; }
+.amc-foot dt { font-weight: 500; color: var(--color-fg); }
+.amc-foot dd { margin: 0; }
+
+.amc-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 3px solid var(--amc-gold); }
+.amc-tab { font-family: var(--amc-head); font-size: 1.35rem; letter-spacing: 0.05em; line-height: 1; padding: 10px 18px 7px; border: 1px solid var(--color-border-line); border-bottom: none; border-radius: var(--cds-radius) var(--cds-radius) 0 0; background: var(--color-panel); color: var(--amc-accent-text); cursor: pointer; }
+.amc-tab:hover { background: var(--color-bg); }
+.amc-tab[aria-selected="true"] { background: var(--amc-slate); border-color: var(--amc-slate); color: #fff; }
+.amc-tab:focus-visible, .amc-more:focus-visible { outline: 2px solid var(--amc-gold); outline-offset: 2px; }
+.amc-more { align-self: flex-start; margin-top: auto; font: inherit; font-size: var(--cds-font-size-caption); font-weight: 500; color: var(--amc-accent-text); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.amc-pagehead { align-items: stretch; }
+.amc-brandbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.amc-brand { font: inherit; font-weight: 500; font-size: var(--cds-font-size-body); padding: 6px 14px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 999px; cursor: pointer; }
+.amc-brand:hover { background: var(--color-bg); }
+.amc-brand[aria-pressed="true"] { background: var(--amc-navy); border-color: var(--amc-navy); color: #fff; box-shadow: inset 0 -3px 0 var(--amc-gold); }
+.amc-brand:focus-visible { outline: 2px solid var(--amc-gold); outline-offset: 2px; }
+.amc.is-bsn .amc-only, .amc:not(.is-bsn) .bsn-only { display: none !important; }
+.amc-tag[data-area="Instagram"] { background: var(--amc-gold); color: var(--amc-navy); }
+.amc-tag[data-area="Facebook"] { background: var(--amc-slate); }
+
+.amc.is-bsn {
+  --amc-slate: #1f4650; --amc-cool: #8f9a78; --amc-navy: #0f262c; --amc-gold: #c49a5a;
+  --amc-head: "BSN Arvo", Arvo, Rockwell, "Roboto Slab", Georgia, serif;
+  --amc-body: "BSN Lato", Lato, var(--font-anthropic-sans), system-ui, sans-serif;
+  --amc-accent-text: #82602c;
+}
+@media (prefers-color-scheme: dark) { .amc.is-bsn { --amc-accent-text: #d9b67c; } }
+:root[data-theme="dark"] .amc.is-bsn { --amc-accent-text: #d9b67c; }
+:root[data-theme="light"] .amc.is-bsn { --amc-accent-text: #82602c; }
+.amc-hero { padding-bottom: var(--cds-pad-lg); }
+.amc-goldline { margin-top: var(--cds-gap-lg); margin-bottom: calc(-1 * var(--cds-pad-lg)); }
+.is-bsn .amc-goldline { height: 2px; }
+.bsn-logo { height: 96px; }
+.is-bsn .amc-eyebrow { font-family: var(--amc-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.is-bsn .amc-title { font-weight: 700; text-transform: uppercase; font-size: clamp(1.8rem, 4.5vw, 2.8rem); letter-spacing: 0.01em; margin: 6px 0 8px; }
+.is-bsn .amc-sub { color: #c9cfc0; }
+.is-bsn .amc-sub em { font-style: italic; color: #e6dfcf; }
+.is-bsn .amc-h2 { font-weight: 700; text-transform: uppercase; font-size: 1.3rem; letter-spacing: 0.02em; padding: 9px 14px 7px; background: var(--amc-navy); border-bottom: 3px solid var(--amc-gold); }
+.is-bsn .amc-h3, .is-bsn .amc-group-title { font-family: var(--amc-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.85rem; }
+.is-bsn .amc-tag { font-family: var(--amc-body); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px 2px; }
+.is-bsn .amc-actions li::before { font-weight: 700; font-size: 1.05rem; }
+.is-bsn .amc-group { border-top-color: var(--amc-gold); }
+.amc-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.amc-stack-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.amc-stack-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.amc-xtab td.r b { font-weight: 500; }
+@media (max-width: 520px) { .bsn-logo { height: 64px; } .amc-hero { padding: var(--cds-pad-lg); } .amc-goldline { margin: var(--cds-gap-lg) calc(-1 * var(--cds-pad-lg)) calc(-1 * var(--cds-pad-lg)); } .amc-logo { height: 48px; } }
+@media print { .amc-range-controls, .amc-tabs, .amc-more { display: none; } .amc-section { break-before: page; } #overview { break-before: auto; } }
+</style>
+
+<div class="amc">
+  <div class="amc-brandbar" id="brand-switch" role="group" aria-label="Organization">
+    <span>Dashboard for</span>
+    <button type="button" class="amc-brand" data-brand="amc" aria-pressed="true">Appalachian Music Collective</button>
+    <button type="button" class="amc-brand" data-brand="bsn" aria-pressed="false">Bristol Sessions Nights</button>
+  </div>
+
+  <header class="amc-hero amc-only" id="header">
+    <div class="amc-hero-top">
+      <img class="amc-logo" src="assets/amc-logo-white.png" alt="Appalachian Music Collective logo">
+      <div>
+        <p class="amc-eyebrow">Appalachian Music Collective</p>
+        <h1 class="amc-title">Metrics Dashboard</h1>
+        <p class="amc-sub">Website, email and social performance in one place, for two-week check-ins and the monthly report.</p>
+      </div>
+    </div>
+    <div class="amc-goldline"></div>
+  </header>
+
+  <header class="amc-hero bsn-only" id="bsn-header">
+    <div class="amc-hero-top">
+      <img class="amc-logo bsn-logo" src="assets/bsn-logo-white.png" alt="Bristol Sessions Nights logo">
+      <div>
+        <p class="amc-eyebrow">Bristol Sessions Nights</p>
+        <h1 class="amc-title">Social Dashboard</h1>
+        <p class="amc-sub"><em>A century in the making.</em> Instagram and Facebook performance for the Road to 100 series.</p>
+      </div>
+    </div>
+    <div class="amc-goldline"></div>
+  </header>
+
+  <div class="amc-range" id="date-range">
+    <div class="amc-range-controls" data-draw="range-controls"></div>
+    <p class="amc-range-note">Showing <span class="amc-range-label" data-draw="range-label">—</span>.<span class="amc-only" data-draw="ga-note"></span></p>
+  </div>
+
+  <nav class="amc-tabs amc-only" role="tablist" aria-label="Dashboard pages" id="tabs">
+    <button class="amc-tab" role="tab" type="button" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="amc-tab" role="tab" type="button" data-tab="web" aria-selected="false">Website</button>
+    <button class="amc-tab" role="tab" type="button" data-tab="email" aria-selected="false">Email</button>
+    <button class="amc-tab" role="tab" type="button" data-tab="social" aria-selected="false">Social</button>
+  </nav>
+
+  <section class="amc-section amc-page" id="overview" role="tabpanel">
+    <div class="amc-section-head"><h2 class="amc-h2">Key takeaways</h2></div>
+    <p class="amc-lede" data-draw="headline">—</p>
+
+    <div class="amc-groups">
+      <div class="amc-group" id="kpi-web">
+        <h3 class="amc-group-title">Web</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">Users</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="users" data-row="0" data-fetchpriority="high">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">New users</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="newUsers" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Engagement rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="web_kpis" data-field="engagementRate" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Avg. engagement time</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="dur" data-source="web_kpis" data-field="avgEngagementSec" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Hub join clicks</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="hubJoinClicks" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Email sign-ups (site)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="emailSignups" data-row="0">—</b></div>
+        </div>
+        <button class="amc-more" type="button" data-goto="web">Website details →</button>
+      </div>
+      <div class="amc-group" id="kpi-email">
+        <h3 class="amc-group-title">Email</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">Subscribers (Master List)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_kpis" data-field="subscribers" data-row="0" data-fetchpriority="high">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Campaigns sent</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_kpis" data-field="campaigns" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Open rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_kpis" data-field="openRate" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Click rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_kpis" data-field="clickRate" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Unsubscribes</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_kpis" data-field="unsubscribes" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Hard bounce rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_kpis" data-field="hardBounceRate" data-row="0">—</b></div>
+        </div>
+        <button class="amc-more" type="button" data-goto="email">Email details →</button>
+      </div>
+      <div class="amc-group" id="kpi-social">
+        <h3 class="amc-group-title">Social</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">Followers (IG + FB)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="followers" data-row="0" data-fetchpriority="high">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Follower growth</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="signed" data-source="social_kpis" data-field="followerGrowth" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Engagement rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="social_kpis" data-field="engagementRate" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Posts published</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="posts" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Link clicks (Facebook)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="linkClicks" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Site visits from social</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="socialVisits" data-row="0">—</b></div>
+        </div>
+        <button class="amc-more" type="button" data-goto="social">Social details →</button>
+      </div>
+    </div>
+
+    <div class="amc-cols">
+      <div class="amc-card" id="takeaway-list">
+        <h3 class="amc-h3">What the numbers say</h3>
+        <ul class="amc-list" data-draw="takeaways"></ul>
+      </div>
+      <div class="amc-card" id="action-items">
+        <h3 class="amc-h3">5 action items</h3>
+        <ol class="amc-actions" data-draw="actions"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="amc-section amc-page" id="web" role="tabpanel" hidden>
+    <div class="amc-section-head"><h2 class="amc-h2">Website</h2><span class="amc-src">Google Analytics 4, via Windsor.ai</span></div>
+    <p class="amc-tile-note" data-draw="ga-note"></p>
+    <div class="amc-cols amc-pagehead">
+        <div class="amc-group" id="web-kpis">
+          <h3 class="amc-group-title">Web</h3>
+          <div class="amc-tiles">
+            <div class="amc-tile"><span class="amc-tile-label">Users</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="users" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">New users</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="newUsers" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Engagement rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="web_kpis" data-field="engagementRate" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Avg. engagement time</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="dur" data-source="web_kpis" data-field="avgEngagementSec" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Hub join clicks</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="hubJoinClicks" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Email sign-ups (site)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_kpis" data-field="emailSignups" data-row="0">—</b></div>
+          </div>
+        </div>
+      <div class="amc-card" id="web-takeaways">
+        <h3 class="amc-h3">Key takeaways</h3>
+        <ul class="amc-list" data-draw="takeaways" data-area="Web"></ul>
+      </div>
+    </div>
+    <div class="amc-card" id="web-trend-card">
+      <h3 class="amc-h3">Daily visits and users</h3>
+      <div class="amc-legend"><span><i style="background: var(--amc-slate)"></i>Sessions</span><span><i style="background: var(--amc-gold)"></i>Users</span></div>
+      <div class="amc-chart" data-draw="web-trend" data-source="ga_daily"></div>
+    </div>
+    <div class="amc-cols">
+      <div class="amc-card" id="channels-card">
+        <h3 class="amc-h3">Sessions by channel</h3>
+        <div class="amc-chart" data-draw="channels" data-source="ga_channels"></div>
+      </div>
+      <div class="amc-card" id="conversions-card">
+        <h3 class="amc-h3">Conversions and key clicks</h3>
+        <div class="amc-tablewrap">
+          <table class="amc-table" data-source="ga_events" data-row-key="event_name">
+            <thead><tr><th>Action</th><th data-field="event_name">Event</th><th class="r" data-field="event_count">Count</th></tr></thead>
+            <tbody data-draw="conversions"></tbody>
+          </table>
+        </div>
+        <p class="amc-tile-note">Hub join clicks are clicks on Join buttons that lead to the digital hub. Finished hub sign-ups happen on the hub itself and aren’t tracked here.</p>
+      </div>
+    </div>
+    <div class="amc-section-head" style="margin-top: var(--cds-gap-md)"><h2 class="amc-h2">Audience</h2><span class="amc-src">Google Analytics 4, via Windsor.ai</span></div>
+    <div class="amc-cols amc-pagehead">
+      <div class="amc-group" id="web-aud-kpis">
+        <h3 class="amc-group-title">Who visits</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">From the Tri-Cities region</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="web_audience" data-field="localShare" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">States reached</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="web_audience" data-field="states" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Returning visitors</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="web_audience" data-field="returningShare" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Visits on mobile</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="web_audience" data-field="mobileShare" data-row="0">—</b></div>
+        </div>
+      </div>
+      <div class="amc-card" id="web-aud-insights">
+        <h3 class="amc-h3">Audience takeaways</h3>
+        <ul class="amc-list" data-draw="aud-takeaways" data-area="Web"></ul>
+        <h3 class="amc-h3" style="margin-top: var(--cds-gap-md)">Audience action items</h3>
+        <ol class="amc-actions" data-draw="aud-actions" data-area="Web"></ol>
+      </div>
+    </div>
+    <div class="amc-cols">
+      <div class="amc-card" id="aud-cities-card">
+        <h3 class="amc-h3">Top cities</h3>
+        <div class="amc-chart" data-draw="bars" data-source="aud_cities" data-label="Website visitors by city" data-unit="Visitors"></div>
+        <p class="amc-note" data-draw="ga-geo-note"></p>
+      </div>
+      <div class="amc-card" id="aud-states-card">
+        <h3 class="amc-h3">By state</h3>
+        <div class="amc-chart" data-draw="bars" data-source="aud_states" data-label="Website visitors by state" data-unit="Visitors"></div>
+      </div>
+    </div>
+    <div class="amc-card" id="aud-segments-card">
+      <h3 class="amc-h3">Visitor segments</h3>
+      <div class="amc-tablewrap">
+        <table class="amc-table amc-xtab" data-source="aud_web_segments" data-row-key="segment">
+          <thead><tr><th data-field="segment">Segment</th><th class="r" data-field="users">Visitors</th><th class="r" data-field="sessions">Visits</th><th class="r" data-field="visitsPerUser">Visits per visitor</th><th class="r" data-field="engagementRate">Engaged visits</th></tr></thead>
+          <tbody data-draw="aud-web-segments"></tbody>
+        </table>
+      </div>
+      <p class="amc-note">Age and gender aren’t available for the website: Google Analytics only reports them when Google signals is turned on.</p>
+    </div>
+  </section>
+
+  <section class="amc-section amc-page" id="email" role="tabpanel" hidden>
+    <div class="amc-section-head"><h2 class="amc-h2">Email</h2><span class="amc-src">Brevo</span></div>
+    <div class="amc-cols amc-pagehead">
+        <div class="amc-group" id="email-kpis">
+          <h3 class="amc-group-title">Email</h3>
+          <div class="amc-tiles">
+            <div class="amc-tile"><span class="amc-tile-label">Subscribers (Master List)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_kpis" data-field="subscribers" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Campaigns sent</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_kpis" data-field="campaigns" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Open rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_kpis" data-field="openRate" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Click rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_kpis" data-field="clickRate" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Unsubscribes</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_kpis" data-field="unsubscribes" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Hard bounce rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_kpis" data-field="hardBounceRate" data-row="0">—</b></div>
+          </div>
+        </div>
+      <div class="amc-card" id="email-takeaways">
+        <h3 class="amc-h3">Key takeaways</h3>
+        <ul class="amc-list" data-draw="takeaways" data-area="Email"></ul>
+      </div>
+    </div>
+    <div class="amc-card" id="campaigns-card">
+      <h3 class="amc-h3">Campaigns sent in this range</h3>
+      <div class="amc-tablewrap">
+        <table class="amc-table" data-source="email_table" data-row-key="id">
+          <thead><tr>
+            <th data-field="name">Campaign</th><th data-field="sentDate">Sent</th>
+            <th class="r" data-field="delivered">Delivered</th><th class="r" data-field="openRate">Open rate</th>
+            <th class="r" data-field="listClickers">Clickers</th><th class="r" data-field="clickRate">Click rate</th>
+            <th class="r" data-field="unsubscribes">Unsubs</th><th class="r" data-field="hardBounces">Hard bounces</th>
+          </tr></thead>
+          <tbody data-draw="campaigns"></tbody>
+        </table>
+      </div>
+      <p class="amc-tile-note">Clicks use Brevo’s list-level report. Brevo’s overall click total for the meetup blast (more clicks than delivered emails) includes automated link-scanner clicks, so it’s left out.</p>
+    </div>
+    <div class="amc-section-head" style="margin-top: var(--cds-gap-md)"><h2 class="amc-h2">Email traffic</h2><span class="amc-src">Brevo link and device reports, plus website visits from Google Analytics</span></div>
+    <div class="amc-cols amc-pagehead">
+      <div class="amc-group" id="email-traffic-kpis">
+        <h3 class="amc-group-title">Where clicks go</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">Link clicks</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_traffic" data-field="linkClicks" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Clicks to the digital hub</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_traffic" data-field="hubShare" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Opens on desktop</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_traffic" data-field="desktopOpenShare" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Website visits from email</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_traffic" data-field="siteVisits" data-row="0">—</b></div>
+        </div>
+      </div>
+      <div class="amc-card" id="email-traffic-insights">
+        <h3 class="amc-h3">Traffic takeaways</h3>
+        <ul class="amc-list" data-draw="traffic-takeaways"></ul>
+        <h3 class="amc-h3" style="margin-top: var(--cds-gap-md)">Traffic action items</h3>
+        <ol class="amc-actions" data-draw="traffic-actions"></ol>
+      </div>
+    </div>
+    <div class="amc-cols">
+      <div class="amc-card" id="email-dest-card">
+        <h3 class="amc-h3">Clicks by destination</h3>
+        <div class="amc-chart" data-draw="bars" data-source="email_destinations" data-label="Email link clicks by destination" data-unit="Clicks"></div>
+      </div>
+      <div class="amc-card" id="email-device-card">
+        <h3 class="amc-h3">Opens and clicks by device</h3>
+        <div class="amc-tablewrap">
+          <table class="amc-table" data-source="email_device_summary" data-row-key="device">
+            <thead><tr><th data-field="device">Device</th><th class="r" data-field="opens">Opens</th><th class="r" data-field="openShare">Share of opens</th><th class="r" data-field="clickers">Clickers</th></tr></thead>
+            <tbody data-draw="email-devices"></tbody>
+          </table>
+        </div>
+        <p class="amc-note">“Other or unidentified” opens usually come from privacy tools and inbox scanners that open emails automatically.</p>
+      </div>
+    </div>
+    <div class="amc-card" id="email-links-card">
+      <h3 class="amc-h3">Clicks by link, per campaign</h3>
+      <div class="amc-tablewrap">
+        <table class="amc-table" data-source="email_link_rows" data-row-key="key">
+          <thead><tr><th data-field="campaign">Campaign</th><th data-field="destination">Destination</th><th data-field="link">Link</th><th class="r" data-field="clicks">Clicks</th><th data-field="tracked">Tracked in Google Analytics</th></tr></thead>
+          <tbody data-draw="email-links"></tbody>
+        </table>
+      </div>
+      <p class="amc-note">“Tracked” means the link carries campaign tags, so the visit is credited to email in Google Analytics. Links to the hub and social sites land outside the AMC website, so they never show up there.</p>
+    </div>
+    <div class="amc-section-head" style="margin-top: var(--cds-gap-md)"><h2 class="amc-h2">Audience</h2><span class="amc-src">Brevo contacts on the AMC Master List</span></div>
+    <div class="amc-cols amc-pagehead">
+      <div class="amc-group" id="email-aud-kpis">
+        <h3 class="amc-group-title">Who’s on the list</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">Contacts</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_audience" data-field="contacts" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Added in range</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_audience" data-field="newContacts" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Largest group’s share</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="email_audience" data-field="topGroupShare" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Meetup RSVPs</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="email_audience" data-field="rsvps" data-row="0">—</b></div>
+        </div>
+      </div>
+      <div class="amc-card" id="email-aud-insights">
+        <h3 class="amc-h3">Audience takeaways</h3>
+        <ul class="amc-list" data-draw="aud-takeaways" data-area="Email"></ul>
+        <h3 class="amc-h3" style="margin-top: var(--cds-gap-md)">Audience action items</h3>
+        <ol class="amc-actions" data-draw="aud-actions" data-area="Email"></ol>
+      </div>
+    </div>
+    <div class="amc-cols">
+      <div class="amc-card" id="aud-stakeholders-card">
+        <h3 class="amc-h3">Contacts by stakeholder group</h3>
+        <div class="amc-chart" data-draw="bars" data-source="aud_stakeholders" data-label="Email contacts by stakeholder group" data-unit="Contacts"></div>
+      </div>
+      <div class="amc-card" id="aud-addr-card">
+        <h3 class="amc-h3">Contacts by email type</h3>
+        <div class="amc-chart" data-draw="bars" data-source="aud_addr" data-label="Email contacts by type of email address" data-unit="Contacts"></div>
+        <p class="amc-note">Sorted by the email address’s domain: personal providers (Gmail, Yahoo…), schools and universities, government, city and tourism offices, and other organizations.</p>
+      </div>
+    </div>
+    <div class="amc-card" id="aud-xtab-card">
+      <h3 class="amc-h3">Stakeholder groups at a glance</h3>
+      <div class="amc-tablewrap">
+        <table class="amc-table amc-xtab" data-source="aud_stakeholders" data-row-key="label">
+          <thead><tr><th data-field="label">Group</th><th class="r" data-field="value">Contacts</th><th class="r" data-field="share">Share of list</th><th class="r" data-field="added">Added in range</th><th class="r" data-field="rsvps">Meetup RSVPs</th><th class="r" data-field="rsvpRate">RSVP rate</th></tr></thead>
+          <tbody data-draw="aud-xtab"></tbody>
+        </table>
+      </div>
+      <p class="amc-note">The list is a current snapshot; “Added in range” follows the date picker. Brevo doesn’t report opens and clicks per group, so engagement by group needs one list per group (see action items).</p>
+    </div>
+  </section>
+
+  <section class="amc-section amc-page" id="social" role="tabpanel" hidden>
+    <div class="amc-section-head"><h2 class="amc-h2">Social</h2><span class="amc-src">Instagram and Facebook, via Planable</span></div>
+    <div class="amc-cols amc-pagehead">
+        <div class="amc-group" id="social-kpis">
+          <h3 class="amc-group-title">Social</h3>
+          <div class="amc-tiles">
+            <div class="amc-tile"><span class="amc-tile-label">Followers (IG + FB)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="followers" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Follower growth</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="signed" data-source="social_kpis" data-field="followerGrowth" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Engagement rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="social_kpis" data-field="engagementRate" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Posts published</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="posts" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Link clicks (Facebook)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="linkClicks" data-row="0">—</b></div>
+            <div class="amc-tile"><span class="amc-tile-label">Site visits from social</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="social_kpis" data-field="socialVisits" data-row="0">—</b></div>
+          </div>
+        </div>
+      <div class="amc-card" id="social-takeaways">
+        <h3 class="amc-h3">Key takeaways</h3>
+        <ul class="amc-list" data-draw="takeaways" data-area="Social"></ul>
+      </div>
+    </div>
+    <div class="amc-cols">
+      <div class="amc-card" id="pages-card">
+        <h3 class="amc-h3">By account</h3>
+        <div class="amc-tablewrap">
+          <table class="amc-table" data-source="planable_pages" data-row-key="page">
+            <thead><tr>
+              <th data-field="page">Account</th><th class="r" data-field="followers">Followers</th>
+              <th class="r" data-field="reach">Reach</th><th class="r" data-field="impressions">Impressions</th><th class="r" data-field="engagement">Engagement</th>
+              <th class="r" data-field="engagementRate">Eng. rate</th><th class="r" data-field="linkClicks">Link clicks</th>
+            </tr></thead>
+            <tbody data-draw="pages"></tbody>
+          </table>
+        </div>
+        <p class="amc-tile-note" data-draw="synced" data-from="social_kpis">—</p>
+      </div>
+      <div class="amc-card" id="followers-card">
+        <h3 class="amc-h3">Instagram followers</h3>
+        <div class="amc-chart" data-draw="ig-followers" data-source="ig_trend"></div>
+      </div>
+    </div>
+    <div class="amc-card" id="posts-card">
+      <h3 class="amc-h3">Top and bottom posts</h3>
+      <div class="amc-tablewrap">
+        <table class="amc-table" data-source="social_posts" data-row-key="postId">
+          <thead><tr>
+            <th data-field="rankLabel">Rank</th><th data-field="platform">Account</th><th data-field="date">Posted</th><th data-field="preview">Post</th>
+            <th class="r" data-field="impressions">Impressions</th><th class="r" data-field="engagement">Engagement</th><th class="r" data-field="engRate">Eng. rate</th>
+          </tr></thead>
+          <tbody data-draw="posts"></tbody>
+        </table>
+      </div>
+      <p class="amc-tile-note">Ranked by engagement (likes, comments, shares and saves). Post rankings come from Planable; link clicks for Facebook come from Windsor.ai, and “Site visits from social” from Google Analytics.</p>
+    </div>
+    <div class="amc-section-head" style="margin-top: var(--cds-gap-md)"><h2 class="amc-h2">Audience</h2><span class="amc-src">Instagram followers, via Windsor.ai</span></div>
+    <div class="amc-card" id="aud-ig-card">
+      <div data-draw="amc-ig-demo"></div>
+    </div>
+  </section>
+
+
+  <section class="amc-section amc-page" id="bsn" role="tabpanel" hidden>
+    <div class="amc-section-head"><h2 class="amc-h2">Social</h2><span class="amc-src">Bristol Sessions Nights on Instagram and Facebook, via Planable</span></div>
+    <p class="amc-lede" data-draw="bsn-headline">—</p>
+    <div class="amc-cols amc-pagehead">
+      <div class="amc-group" id="bsn-kpis">
+        <h3 class="amc-group-title">Social</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">Followers (IG + FB)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="bsn_social_kpis" data-field="followers" data-row="0" data-fetchpriority="high">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Follower growth</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="signed" data-source="bsn_social_kpis" data-field="followerGrowth" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Engagement rate</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="bsn_social_kpis" data-field="engagementRate" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Posts published</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="bsn_social_kpis" data-field="posts" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Impressions</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="bsn_social_kpis" data-field="impressions" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Link clicks (Facebook)</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="int" data-source="bsn_social_kpis" data-field="linkClicks" data-row="0">—</b></div>
+        </div>
+      </div>
+      <div class="amc-card" id="bsn-takeaways">
+        <h3 class="amc-h3">Key takeaways</h3>
+        <ul class="amc-list" data-draw="bsn-takeaways"></ul>
+      </div>
+    </div>
+    <div class="amc-card" id="bsn-action-items">
+      <h3 class="amc-h3">5 action items</h3>
+      <ol class="amc-actions" data-draw="bsn-actions"></ol>
+    </div>
+    <div class="amc-cols">
+      <div class="amc-card" id="bsn-pages-card">
+        <h3 class="amc-h3">By account</h3>
+        <div class="amc-tablewrap">
+          <table class="amc-table" data-source="bsn_pages" data-row-key="page">
+            <thead><tr>
+              <th data-field="page">Account</th><th class="r" data-field="followers">Followers</th>
+              <th class="r" data-field="reach">Reach</th><th class="r" data-field="impressions">Impressions</th><th class="r" data-field="engagement">Engagement</th>
+              <th class="r" data-field="engagementRate">Eng. rate</th><th class="r" data-field="linkClicks">Link clicks</th>
+            </tr></thead>
+            <tbody data-draw="pages"></tbody>
+          </table>
+        </div>
+        <p class="amc-tile-note" data-draw="synced" data-from="bsn_social_kpis">—</p>
+      </div>
+      <div class="amc-card" id="bsn-followers-card">
+        <h3 class="amc-h3">Followers by day</h3>
+        <div class="amc-legend"><span><i style="background: var(--amc-slate)"></i>Facebook</span><span><i style="background: var(--amc-gold)"></i>Instagram</span></div>
+        <div class="amc-chart" data-draw="bsn-followers" data-source="bsn_fb_trend bsn_ig_trend"></div>
+      </div>
+    </div>
+    <div class="amc-card" id="bsn-posts-card">
+      <h3 class="amc-h3">Top and bottom posts</h3>
+      <div class="amc-tablewrap">
+        <table class="amc-table" data-source="bsn_social_posts" data-row-key="postId">
+          <thead><tr>
+            <th data-field="rankLabel">Rank</th><th data-field="platform">Account</th><th data-field="date">Posted</th><th data-field="preview">Post</th>
+            <th class="r" data-field="impressions">Impressions</th><th class="r" data-field="engagement">Engagement</th><th class="r" data-field="engRate">Eng. rate</th>
+          </tr></thead>
+          <tbody data-draw="posts"></tbody>
+        </table>
+      </div>
+      <p class="amc-tile-note">Ranked by engagement (likes, comments, shares and saves). Post rankings come from Planable; Facebook link clicks above come from Windsor.ai.</p>
+    </div>
+    <div class="amc-section-head" style="margin-top: var(--cds-gap-md)"><h2 class="amc-h2">Audience</h2><span class="amc-src">Instagram followers, via Windsor.ai</span></div>
+    <div class="amc-cols amc-pagehead">
+      <div class="amc-group" id="bsn-aud-kpis">
+        <h3 class="amc-group-title">Instagram followers</h3>
+        <div class="amc-tiles">
+          <div class="amc-tile"><span class="amc-tile-label">From the Tri-Cities region</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="bsn_audience" data-field="localShare" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Aged 55 and over</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="bsn_audience" data-field="age55Share" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Women</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="bsn_audience" data-field="womenShare" data-row="0">—</b></div>
+          <div class="amc-tile"><span class="amc-tile-label">Men</span><b class="amc-tile-value dash-skeleton" data-draw="kpi" data-fmt="pct" data-source="bsn_audience" data-field="menShare" data-row="0">—</b></div>
+        </div>
+      </div>
+      <div class="amc-card" id="bsn-aud-takeaways">
+        <h3 class="amc-h3">Audience takeaways</h3>
+        <ul class="amc-list" data-draw="bsn-aud-takeaways"></ul>
+      </div>
+    </div>
+    <div class="amc-cols">
+      <div class="amc-card" id="bsn-age-card">
+        <h3 class="amc-h3">Age and gender</h3>
+        <div class="amc-stack-legend"><span><i style="background: var(--amc-slate)"></i>Men</span><span><i style="background: var(--amc-gold)"></i>Women</span><span><i style="background: var(--amc-cool)"></i>Not specified</span></div>
+        <div class="amc-chart" data-draw="age-gender" data-source="bsn_ig_demo"></div>
+      </div>
+      <div class="amc-card" id="bsn-cities-card">
+        <h3 class="amc-h3">Top follower cities</h3>
+        <div class="amc-chart" data-draw="bars" data-source="bsn_aud_cities" data-label="BSN Instagram followers by city" data-unit="Followers"></div>
+      </div>
+    </div>
+    <p class="amc-note">Instagram shares demographics only for the current follower base, so this section doesn’t change with the date range, and it covers followers Instagram could place (about two-thirds). Facebook no longer shares page demographics with outside tools.</p>
+  </section>
+
+  <details class="amc-foot bsn-only" id="bsn-definitions">
+    <summary>How each number is defined</summary>
+    <dl>
+      <dt>Followers</dt><dd>Latest Instagram and Facebook follower counts Planable recorded in the range.</dd>
+      <dt>Follower growth</dt><dd>Change in followers between the first and last day Planable recorded in the range, both accounts combined.</dd>
+      <dt>Impressions / engagements</dt><dd>Account-level totals from Planable for the range. Engagements include likes, comments, shares and saves.</dd>
+      <dt>Engagement rate</dt><dd>Engagements divided by impressions.</dd>
+      <dt>Posts published</dt><dd>Posts on either account dated in the range. A post shared to both accounts counts twice.</dd>
+      <dt>Tri-Cities region</dt><dd>Followers in Johnson City, Kingsport, Bristol (TN and VA) and nearby towns such as Elizabethton, Jonesborough, Abingdon, Gray, Piney Flats and Blountville.</dd>
+      <dt>Action items</dt><dd>Picked automatically from the numbers on this page by fixed rules, so they update when the date range or data changes.</dd>
+    </dl>
+  </details>
+
+  <details class="amc-foot amc-only" id="definitions">
+    <summary>How each number is defined</summary>
+    <dl>
+      <dt>Users / new users</dt><dd>People who visited the website in the range, and those visiting for the first time (Google Analytics).</dd>
+      <dt>Engagement rate (web)</dt><dd>Share of visits that lasted over 10 seconds, viewed 2+ pages, or included a key action.</dd>
+      <dt>Avg. engagement time</dt><dd>Total time the site was in the foreground, divided by users.</dd>
+      <dt>Hub join clicks</dt><dd>Clicks on the site’s Join buttons (join_click and join_community_header_click events).</dd>
+      <dt>Email sign-ups (site)</dt><dd>Newsletter sign-up form submissions on the website (newsletter_signup event).</dd>
+      <dt>Open rate</dt><dd>Unique opens divided by delivered emails, across campaigns sent in the range. Apple Mail privacy can inflate opens.</dd>
+      <dt>Click rate</dt><dd>Unique clickers (Brevo list report) divided by delivered emails.</dd>
+      <dt>Hard bounce rate</dt><dd>Hard bounces divided by emails sent. Above 2% hurts deliverability.</dd>
+      <dt>Follower growth</dt><dd>Change in followers between the first and last day Planable recorded in the range.</dd>
+      <dt>Engagement rate (social)</dt><dd>Engagements divided by impressions.</dd>
+      <dt>Tri-Cities region (web)</dt><dd>Visitors whose city is Johnson City, Kingsport, Bristol (TN or VA) or a nearby town; share is of visitors whose location Google could detect.</dd>
+      <dt>Returning web visitors</dt><dd>Visitors who had been to the site before, as a share of visitors Google could classify as new or returning.</dd>
+      <dt>Link clicks</dt><dd>Clicks on each link in campaigns sent in the range, from Brevo’s link report. A person clicking twice counts twice.</dd>
+      <dt>Website visits from email</dt><dd>Google Analytics visits whose source or medium is email, Brevo or Sendinblue. Only links with campaign tags are counted this way.</dd>
+      <dt>Stakeholder group</dt><dd>The STAKEHOLDER field on each Brevo contact: Artist, Venue/Presenter, City/Tourism or Music Ecosystem.</dd>
+      <dt>Meetup RSVPs</dt><dd>Contacts whose MEETUP_NIGHTS field lists at least one meetup night.</dd>
+      <dt>Reach (social)</dt><dd>Daily reach from Facebook and Instagram, added up over the range, so a person reached on several days counts more than once.</dd>
+      <dt>Link clicks (Facebook)</dt><dd>Clicks on links in Facebook posts published in the range, from Windsor.ai. Instagram doesn’t report post link clicks.</dd>
+      <dt>Site visits from social</dt><dd>Website sessions from Organic and Paid Social channels in Google Analytics.</dd>
+      <dt>Action items</dt><dd>Picked automatically from the numbers on this page by fixed rules, so they update when the date range or data changes.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+/* Shared helpers and date defaults */
+(function () {
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const yesterday = addDays(today, -1);
+  window.AMC = {
+    ymd, addDays,
+    maxDate: ymd(yesterday),
+    minDate: '2025-03-08',
+    firstDay: { amc: '2026-08-03', bsn: '2025-03-08' },
+    gaMin: '2026-08-03',
+    gaStart(s) { return s; },
+    defaults: { start: ymd(addDays(yesterday, -27)), end: ymd(yesterday) },
+    n: (v) => (v === null || v === undefined || v === '' || isNaN(Number(v)) ? 0 : Number(v)),
+    fmt(v, kind) {
+      if (v === null || v === undefined || (typeof v === 'number' && !isFinite(v))) return '—';
+      const x = Number(v);
+      if (kind === 'pct') return (Math.abs(x) >= 10 ? x.toFixed(0) : x.toFixed(1)) + '%';
+      if (kind === 'dur') { const s = Math.round(x); const m = Math.floor(s / 60); return m ? m + 'm ' + pad(s % 60) + 's' : s + 's'; }
+      if (kind === 'signed') return (x > 0 ? '+' : x < 0 ? '−' : '') + d3.format(',')(Math.abs(Math.round(x)));
+      if (kind === 'dec') return d3.format(',.1f')(x);
+      return d3.format(',')(Math.round(x));
+    },
+    date(s) {
+      if (!s) return '—';
+      const t = String(s);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return d3.utcFormat('%b %-d')(new Date(t + 'T00:00:00Z'));
+      const d = new Date(t); return isNaN(d) ? t : d3.timeFormat('%b %-d')(d);
+    },
+    days() { const p = dash.params(); const a = new Date(p.start + 'T12:00:00'), b = new Date(p.end + 'T12:00:00'); return Math.max(1, Math.round((b - a) / 864e5) + 1); },
+    /* a marked number inside a sentence */
+    num(source, field, row, value, kind) {
+      const s = document.createElement('span');
+      s.className = 'amc-num';
+      s.setAttribute('data-source', source);
+      s.setAttribute('data-field', field);
+      if (typeof row === 'number') s.setAttribute('data-row', String(row));
+      else if (row) s.setAttribute('data-where', row);
+      s.textContent = AMC.fmt(value, kind);
+      return s;
+    },
+    /* build a sentence from strings and nodes */
+    fill(el, parts) { el.replaceChildren(...parts.map((p) => (typeof p === 'string' ? document.createTextNode(p) : p))); return el; },
+    enc(v) { return String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D'); },
+    status(...ids) {
+      const st = ids.map((id) => dash.data(id).status);
+      if (st.some((s) => s === 'loading')) return 'loading';
+      if (st.some((s) => s === 'error')) return 'error';
+      if (st.every((s) => s === 'ok')) return 'ok';
+      return 'waiting';
+    },
+    lineChart(el, rows, opts) {
+      const W = Math.max(260, el.clientWidth), H = opts.height || 220;
+      const m = { t: 12, r: 14, b: 26, l: 36 };
+      const x = d3.scaleUtc().domain(d3.extent(rows, (r) => new Date(r[opts.x] + 'T00:00:00Z'))).range([m.l, W - m.r]);
+      const maxY = d3.max(rows, (r) => d3.max(opts.series, (s) => AMC.n(r[s.key]))) || 1;
+      const y = d3.scaleLinear().domain(opts.yDomain || [0, maxY]).nice().range([H - m.b, m.t]);
+      const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', opts.label);
+      svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+      svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.min(6, Math.floor(W / 110)))).tickFormat(d3.utcFormat('%b %-d')));
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s'))).call((g) => g.select('.domain').remove());
+      opts.series.forEach((s) => {
+        svg.append('path').datum(rows).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2.25)
+          .attr('d', d3.line().x((r) => x(new Date(r[opts.x] + 'T00:00:00Z'))).y((r) => y(AMC.n(r[s.key]))));
+        svg.append('g').selectAll('circle').data(rows).join('circle').attr('r', rows.length > 40 ? 0 : 2.5)
+          .attr('cx', (r) => x(new Date(r[opts.x] + 'T00:00:00Z'))).attr('cy', (r) => y(AMC.n(r[s.key]))).style('fill', s.color);
+      });
+      const tip = document.createElement('div'); tip.className = 'amc-tip'; tip.hidden = true;
+      const focus = svg.append('line').style('stroke', 'var(--cds-chart-reference)').attr('y1', m.t).attr('y2', H - m.b).attr('visibility', 'hidden');
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev); const t = x.invert(px);
+          const r = rows.reduce((best, cur) => (Math.abs(new Date(cur[opts.x] + 'T00:00:00Z') - t) < Math.abs(new Date(best[opts.x] + 'T00:00:00Z') - t) ? cur : best), rows[0]);
+          const cx = x(new Date(r[opts.x] + 'T00:00:00Z'));
+          focus.attr('x1', cx).attr('x2', cx).attr('visibility', 'visible');
+          const head = document.createElement('div'); head.textContent = AMC.date(r[opts.x]);
+          const lines = opts.series.map((s) => { const d = document.createElement('div'); const k = document.createElement('span'); k.textContent = s.label + ': '; d.append(k, AMC.fmt(r[s.key], 'int')); return d; });
+          tip.replaceChildren(head, ...lines); tip.hidden = false;
+          const scale = el.clientWidth / W;
+          const left = Math.min(Math.max(0, cx * scale + 10), el.clientWidth - tip.offsetWidth);
+          tip.style.left = left + 'px'; tip.style.top = '4px';
+        })
+        .on('pointerleave', () => { tip.hidden = true; focus.attr('visibility', 'hidden'); });
+      el.replaceChildren(svg.node(), tip);
+    },
+  };
+  const p = dash.params();
+  const stored = { start: '2026-10-30', end: '2026-11-26' };
+  if (!p.start || !p.end || (p.start === stored.start && p.end === stored.end) || p.start < AMC.minDate || p.end > AMC.maxDate) dash.setParams({ start: AMC.defaults.start, end: AMC.defaults.end, ga_start: AMC.gaStart(AMC.defaults.start) });
+  else if (p.ga_start !== AMC.gaStart(p.start)) dash.setParams({ ga_start: AMC.gaStart(p.start) });
+})();
+</script>
+
+<script>
+/* Loaders: turn each connector's answer into rows (reshaping only) */
+dash.loader('ga_totals', { description: 'Waits for Windsor.ai if the report is still being prepared, then reads its rows.', fn: async ({ answer, call, args }) => {
+  let a = answer;
+  for (let i = 0; i < 6 && a && a.status === 'pending'; i++) a = await call('get_data', args, { poll: true });
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  if (!a || a.status !== 'done') throw new Error('Windsor.ai is still preparing this report. Refresh in a minute.');
+  return a.data || [];
+} });
+dash.loader('ga_daily', { description: 'Waits for Windsor.ai if the report is still being prepared, then reads its rows.', fn: async ({ answer, call, args }) => {
+  let a = answer;
+  for (let i = 0; i < 6 && a && a.status === 'pending'; i++) a = await call('get_data', args, { poll: true });
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  if (!a || a.status !== 'done') throw new Error('Windsor.ai is still preparing this report. Refresh in a minute.');
+  return a.data || [];
+} });
+dash.loader('ga_channels', { description: 'Waits for Windsor.ai if the report is still being prepared, then reads its rows.', fn: async ({ answer, call, args }) => {
+  let a = answer;
+  for (let i = 0; i < 6 && a && a.status === 'pending'; i++) a = await call('get_data', args, { poll: true });
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  if (!a || a.status !== 'done') throw new Error('Windsor.ai is still preparing this report. Refresh in a minute.');
+  return a.data || [];
+} });
+dash.loader('ga_events', { description: 'Waits for Windsor.ai if the report is still being prepared, then reads its rows.', fn: async ({ answer, call, args }) => {
+  let a = answer;
+  for (let i = 0; i < 6 && a && a.status === 'pending'; i++) a = await call('get_data', args, { poll: true });
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  if (!a || a.status !== 'done') throw new Error('Windsor.ai is still preparing this report. Refresh in a minute.');
+  return a.data || [];
+} });
+
+dash.loader('brevo_campaigns', { description: 'One row per sent campaign with its overall stats; clickers come from the list-level report.', fn: ({ answer }) => {
+  if (answer && answer.error) throw new Error(typeof answer.error === 'string' ? answer.error : answer.error.message);
+  const list = (answer && answer.campaigns) || [];
+  return list.map((c) => {
+    const st = c.statistics || {}; const g = st.globalStats || {}; const ls = st.campaignStats || [];
+    const sum = (k) => ls.reduce((s, x) => s + (Number(x[k]) || 0), 0);
+    return {
+      id: String(c.id), name: c.name || '', subject: c.subject || '', sentDate: c.sentDate || '',
+      sent: Number(g.sent) || 0, delivered: Number(g.delivered) || 0, uniqueOpens: Number(g.uniqueViews) || 0,
+      openRate: Number(g.opensRate) || 0, listClickers: sum('uniqueClicks'), reportedClicks: Number(g.uniqueClicks) || 0,
+      unsubscribes: Number(g.unsubscriptions) || 0, hardBounces: Number(g.hardBounces) || 0, softBounces: Number(g.softBounces) || 0,
+      complaints: Number(g.complaints) || 0,
+    };
+  });
+} });
+dash.loader('brevo_list', { description: 'Reads the AMC Master List subscriber counts as one row.', fn: ({ answer }) => {
+  if (answer && answer.error) throw new Error(typeof answer.error === 'string' ? answer.error : answer.error.message);
+  const a = answer || {};
+  return [{ list: a.name || 'AMC Master List', subscribers: Number(a.totalSubscribers) || 0, uniqueSubscribers: Number(a.uniqueSubscribers) || 0, blocklisted: Number(a.totalBlacklisted) || 0 }];
+} });
+
+dash.loader('planable_posts', { description: 'Reads Planable’s per-post metrics (its answer is wrapped as text), fetching further pages when a page comes back full, into one row per post.', fn: async ({ answer, call, args }) => {
+  const parse = (x) => { if (typeof x === 'string') { const m = x.match(/<untrusted-data-[^>]*>([\s\S]*?)<\/untrusted-data-/); x = JSON.parse(m ? m[1] : x); } if (x && x.error) throw new Error(typeof x.error === 'string' ? x.error : x.error.message); return x || {}; };
+  let a = parse(answer); let items = (a.items || []).slice(); const lim = Number(args.limit) || 100;
+  for (let i = 0; i < 20 && (a.items || []).length >= lim; i++) { a = parse(await call('get_post_metrics', Object.assign({}, args, { offset: items.length }))); items = items.concat(a.items || []); }
+  const names = { '7nb9C3Nsy2NpYjHCC': 'Facebook', 'efucA4tafuGKL5cSn': 'Instagram' };
+  return items.map((p) => {
+    const m = p.metrics || {};
+    return { postId: p.postId, platform: names[p.pageId] || p.pageType, date: p.scheduledAt || '',
+      preview: String(p.textPreview || '(no caption)').replace(/\s+/g, ' ').trim(),
+      impressions: Number(m.impressions) || 0, views: Number(m.views) || 0, engagement: Number(m.engagement) || 0,
+      likes: Number(m.likes) || 0, comments: Number(m.comments) || 0, shares: Number(m.shares) || 0 };
+  });
+} });
+dash.loader('ig_trend', { description: 'Reads the account’s own daily follower series from Planable.', fn: ({ answer }) => {
+  let a = answer;
+  if (typeof a === 'string') { const m = a.match(/<untrusted-data-[^>]*>([\s\S]*?)<\/untrusted-data-/); a = JSON.parse(m ? m[1] : a); }
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  const own = ((a && a.items) || []).find((s) => s.isOwn) || { points: [] };
+  return (own.points || []).map((p) => ({ date: String(p.date).slice(0, 10), followers: Number(p.followers) || 0, engagement: Number(p.engagement) || 0 }));
+} });
+</script>
+
+<script>
+/* Calculations: every derived number on the page comes from one of these */
+dash.calc('web_kpis', {
+  title: 'Website KPIs',
+  description: 'Website totals for the selected dates, plus Join and sign-up clicks and how visits split across the range.',
+  inputs: ['ga_totals', 'ga_events', 'ga_daily', 'ga_channels'],
+  fn: (totals, events, daily, channels) => {
+    const n = (v) => Number(v) || 0;
+    const t = totals[0] || {};
+    const ev = (name) => events.filter((e) => e.event_name === name).reduce((s, e) => s + n(e.event_count), 0);
+    const ch = (name) => channels.filter((c) => c.session_default_channel_group === name).reduce((s, c) => s + n(c.sessions), 0);
+    const p = dash.params();
+    const a = new Date((p.ga_start || p.start) + 'T00:00:00Z').getTime(), b = new Date(p.end + 'T00:00:00Z').getTime();
+    const mid = new Date(a + Math.floor((b - a) / 864e5 / 2 + 0.5) * 864e5).toISOString().slice(0, 10);
+    const first = daily.filter((d) => String(d.date) < mid).reduce((s, d) => s + n(d.sessions), 0);
+    const second = daily.filter((d) => String(d.date) >= mid).reduce((s, d) => s + n(d.sessions), 0);
+    const users = n(t.totalusers), sessions = n(t.sessions);
+    const joins = ev('join_click') + ev('join_community_header_click');
+    const top = channels.slice().sort((x, y) => n(y.sessions) - n(x.sessions))[0];
+    return [{
+      users, newUsers: n(t.newusers), sessions, engagedSessions: n(t.engaged_sessions),
+      engagementRate: n(t.engagement_rate) * 100,
+      avgEngagementSec: users ? n(t.user_engagement_duration) / users : 0,
+      hubJoinClicks: joins, emailSignups: ev('newsletter_signup'), gigSubmits: ev('gig_submit'), partnerInquiries: ev('partner_inquiry_submit'),
+      joinRate: users ? (joins / users) * 100 : 0,
+      sessionsFirstHalf: first, sessionsSecondHalf: second,
+      topChannel: top ? top.session_default_channel_group : '', topChannelSessions: top ? n(top.sessions) : 0,
+      topChannelShare: sessions && top ? (n(top.sessions) / sessions) * 100 : 0,
+      organicSearchSessions: ch('Organic Search'), organicSearchShare: sessions ? (ch('Organic Search') / sessions) * 100 : 0,
+      emailSessions: ch('Email'),
+    }];
+  },
+});
+
+dash.calc('email_table', {
+  title: 'Campaign rates',
+  description: 'Each sent campaign with its click rate and hard bounce rate.',
+  inputs: ['brevo_campaigns'],
+  fn: (campaigns) => campaigns.slice().sort((x, y) => String(y.sentDate).localeCompare(String(x.sentDate))).map((c) => ({
+    id: c.id, name: c.name, sentDate: c.sentDate, delivered: c.delivered, openRate: c.openRate, listClickers: c.listClickers,
+    clickRate: c.delivered ? (c.listClickers / c.delivered) * 100 : 0, unsubscribes: c.unsubscribes, hardBounces: c.hardBounces,
+    hardBounceRate: c.sent ? (c.hardBounces / c.sent) * 100 : 0,
+  })),
+});
+
+dash.calc('email_kpis', {
+  title: 'Email KPIs',
+  description: 'Totals and rates across campaigns sent in the selected dates, plus current list size.',
+  inputs: ['brevo_campaigns', 'brevo_list'],
+  fn: (campaigns, list) => {
+    const s = (k) => campaigns.reduce((t, c) => t + (Number(c[k]) || 0), 0);
+    const sent = s('sent'), delivered = s('delivered');
+    const worst = campaigns.slice().sort((x, y) => (y.sent ? y.hardBounces / y.sent : 0) - (x.sent ? x.hardBounces / x.sent : 0))[0];
+    return [{
+      subscribers: list[0] ? Number(list[0].subscribers) || 0 : 0,
+      campaigns: campaigns.length, sent, delivered, uniqueOpens: s('uniqueOpens'), clickers: s('listClickers'),
+      openRate: delivered ? (s('uniqueOpens') / delivered) * 100 : 0,
+      clickRate: delivered ? (s('listClickers') / delivered) * 100 : 0,
+      clickToOpen: s('uniqueOpens') ? (s('listClickers') / s('uniqueOpens')) * 100 : 0,
+      unsubscribes: s('unsubscribes'), unsubscribeRate: delivered ? (s('unsubscribes') / delivered) * 100 : 0,
+      hardBounces: s('hardBounces'), hardBounceRate: sent ? (s('hardBounces') / sent) * 100 : 0,
+      worstBounceCampaign: worst ? worst.name : '',
+    }];
+  },
+});
+
+dash.calc('social_posts', {
+  title: 'Posts ranked',
+  description: 'Posts in the selected dates ranked by engagement, with engagement rate (engagement ÷ impressions).',
+  inputs: ['planable_posts'],
+  fn: (posts) => {
+    const r = posts.slice().sort((x, y) => (y.engagement - x.engagement) || (y.impressions - x.impressions));
+    return r.map((p, i) => ({
+      postId: p.postId, rank: i + 1,
+      rankLabel: r.length > 1 && i === r.length - 1 ? 'Bottom' : i === 0 ? 'Top' : '#' + (i + 1),
+      platform: p.platform, date: p.date, preview: p.preview, impressions: p.impressions, engagement: p.engagement,
+      engRate: p.impressions ? (p.engagement / p.impressions) * 100 : null,
+    }));
+  },
+});
+
+dash.calc('social_kpis', {
+  title: 'Social KPIs',
+  description: 'Instagram and Facebook totals for the selected dates, follower change, and website visits from social.',
+  inputs: ['planable_pages', 'ig_trend', 'fb_trend', 'planable_posts', 'ga_channels', 'ga_totals'],
+  fn: (pages, igTrend, fbTrend, posts, channels, totals) => {
+    const n = (v) => Number(v) || 0;
+    const page = (name) => pages.find((p) => p.page === name) || {};
+    const growth = (t) => { const s = t.slice().sort((a, b) => a.date.localeCompare(b.date)); return s.length ? n(s[s.length - 1].followers) - n(s[0].followers) : 0; };
+    const impressions = pages.reduce((s, p) => s + n(p.impressions), 0);
+    const engagement = pages.reduce((s, p) => s + n(p.engagement), 0);
+    const visits = channels.filter((c) => /social/i.test(c.session_default_channel_group)).reduce((s, c) => s + n(c.sessions), 0);
+    const sessions = n((totals[0] || {}).sessions);
+    const last = pages.map((p) => p.lastMetricAt).filter(Boolean).sort().pop() || '';
+    const end = dash.params().end;
+    const ig = page('Instagram'), fb = page('Facebook');
+    return [{
+      followers: pages.reduce((s, p) => s + n(p.followers), 0), igFollowers: n(ig.followers), fbFollowers: n(fb.followers),
+      followerGrowth: growth(igTrend) + growth(fbTrend), igGrowth: growth(igTrend), fbGrowth: growth(fbTrend),
+      posts: posts.length, impressions, engagement, engagementRate: impressions ? (engagement / impressions) * 100 : 0,
+      igEngagementRate: n(ig.engagementRate), fbEngagementRate: n(fb.engagementRate),
+      socialVisits: visits, socialShare: sessions ? (visits / sessions) * 100 : 0,
+      linkClicks: pages.reduce((s, x) => s + n(x.linkClicks), 0), reach: pages.reduce((s, x) => s + n(x.reach), 0), fbPageViews: n(fb.pageViews),
+      lastSynced: last ? last.slice(0, 10) : '',
+      daysSinceSync: last ? Math.max(0, Math.round((new Date(end + 'T00:00:00Z') - new Date(last.slice(0, 10) + 'T00:00:00Z')) / 864e5)) : null,
+    }];
+  },
+});
+</script>
+
+<script>
+/* Date range controls */
+dash.draw('range-controls', {
+  mount(el) {
+    const mk = (tag, props) => Object.assign(document.createElement(tag), props || {});
+    const wrapP = mk('label', { className: 'amc-field' }); wrapP.append('Range');
+    const sel = mk('select', { className: 'dash-select' });
+    sel.setAttribute('aria-label', 'Date range preset');
+    [['7', 'Last 7 days'], ['14', 'Last 14 days'], ['28', 'Last 28 days'], ['mtd', 'Month to date'], ['all', 'All time'], ['custom', 'Custom']].forEach(([v, t]) => sel.append(new Option(t, v)));
+    wrapP.append(sel);
+    const field = (label) => { const l = mk('label', { className: 'amc-field' }); l.append(label); const i = mk('input', { type: 'date' }); i.min = AMC.minDate; i.max = AMC.maxDate; l.append(i); return [l, i]; };
+    const [ls, start] = field('From'); const [le, end] = field('To');
+    el.replaceChildren(wrapP, ls, le);
+    const setRange = (s, e) => { if (s > e) [s, e] = [e, s]; if (s < AMC.minDate) s = AMC.minDate; if (e > AMC.maxDate) e = AMC.maxDate; dash.setParams({ start: s, end: e, ga_start: AMC.gaStart(s) }); };
+    sel.onchange = () => {
+      const v = sel.value; const endD = new Date(AMC.maxDate + 'T12:00:00');
+      if (v === 'custom') return;
+      if (v === 'all') { const isB = !!document.querySelector('.amc.is-bsn'); setRange(isB ? AMC.firstDay.bsn : AMC.firstDay.amc, AMC.maxDate); return; }
+      if (v === 'mtd') { const first = new Date(endD.getFullYear(), endD.getMonth(), 1, 12); setRange(AMC.ymd(first), AMC.maxDate); return; }
+      setRange(AMC.ymd(AMC.addDays(endD, -(Number(v) - 1))), AMC.maxDate);
+    };
+    const onDate = () => { if (start.value && start.validity.valid && end.value && end.validity.valid) setRange(start.value, end.value); };
+    start.onchange = onDate; end.onchange = onDate;
+    const p0 = dash.params();
+    start.onblur = () => { start.value = dash.params().start || p0.start; };
+    end.onblur = () => { end.value = dash.params().end || p0.end; };
+    return { sel, start, end };
+  },
+  update(el, r) {
+    const p = dash.params();
+    if (document.activeElement !== r.start) r.start.value = p.start || '';
+    if (document.activeElement !== r.end) r.end.value = p.end || '';
+    const days = AMC.days();
+    let preset = 'custom';
+    if (p.end === AMC.maxDate) {
+      if ([7, 14, 28].includes(days)) preset = String(days);
+      const endD = new Date(AMC.maxDate + 'T12:00:00');
+      if (p.start === AMC.ymd(new Date(endD.getFullYear(), endD.getMonth(), 1, 12)) && ![7, 14, 28].includes(days)) preset = 'mtd';
+      if (p.start === AMC.firstDay.amc || p.start === AMC.firstDay.bsn) preset = 'all';
+    }
+    if (document.activeElement !== r.sel) r.sel.value = preset;
+  },
+});
+dash.draw('ga-note', (el) => {
+  const p = dash.params();
+  el.textContent = p.end && p.end < AMC.gaMin ? ' The website has no Google Analytics data before Aug 3, 2026.' : '';
+});
+dash.draw('range-label', (el) => {
+  const p = dash.params();
+  const f = (s) => d3.utcFormat('%b %-d, %Y')(new Date(s + 'T00:00:00Z'));
+  el.textContent = p.start && p.end ? f(p.start) + ' – ' + f(p.end) + ' (' + AMC.days() + ' days)' : '—';
+});
+
+/* KPI tiles */
+dash.draw('kpi', (el) => {
+  const d = dash.data(el.dataset.source);
+  if (d.status === 'loading') { el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  const row = d.status === 'ok' && d.data ? d.data[0] : null;
+  el.textContent = row ? AMC.fmt(row[el.dataset.field], el.dataset.fmt) : '—';
+});
+</script>
+
+<script>
+/* Headline, takeaways and action items, written from the numbers */
+dash.draw('headline', (el) => {
+  const w = dash.data('web_kpis'), e = dash.data('email_kpis'), s = dash.data('social_kpis');
+  if ([w, e, s].some((x) => x.status === 'loading')) { el.classList.add('dash-skeleton'); el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  const W = w.status === 'ok' ? w.data[0] : null, E = e.status === 'ok' ? e.data[0] : null, S = s.status === 'ok' ? s.data[0] : null;
+  const parts = ['In these ' + AMC.days() + ' days, '];
+  const bits = [];
+  const pp = dash.params(); const since = pp.ga_start && pp.ga_start > pp.start ? ' (since ' + AMC.date(pp.ga_start) + ')' : '';
+  if (W) bits.push([AMC.num('web_kpis', 'users', 0, W.users, 'int'), ' people visited the website' + since]);
+  if (E) bits.push(E.campaigns ? [AMC.num('email_kpis', 'campaigns', 0, E.campaigns, 'int'), E.campaigns === 1 ? ' email went out' : ' emails went out', ' with a ', AMC.num('email_kpis', 'openRate', 0, E.openRate, 'pct'), ' open rate'] : ['no emails were sent']);
+  if (S) bits.push([AMC.num('social_kpis', 'posts', 0, S.posts, 'int'), S.posts === 1 ? ' social post' : ' social posts', ' reached ', AMC.num('social_kpis', 'impressions', 0, S.impressions, 'int'), ' impressions']);
+  if (!bits.length) { el.textContent = 'The numbers didn’t load. Check the connections in Sources.'; return; }
+  bits.forEach((b, i) => { if (i) parts.push(i === bits.length - 1 ? ', and ' : ', '); parts.push(...b); });
+  parts.push('.');
+  AMC.fill(el, parts);
+});
+
+dash.draw('takeaways', (el) => {
+  const ids = ['web_kpis', 'email_kpis', 'social_kpis', 'social_posts'];
+  if (ids.some((id) => dash.data(id).status === 'loading')) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const W = dash.data('web_kpis').status === 'ok' ? dash.data('web_kpis').data[0] : null;
+  const E = dash.data('email_kpis').status === 'ok' ? dash.data('email_kpis').data[0] : null;
+  const S = dash.data('social_kpis').status === 'ok' ? dash.data('social_kpis').data[0] : null;
+  const P = dash.data('social_posts').status === 'ok' ? dash.data('social_posts').data : [];
+  const items = [];
+  const add = (area, parts) => items.push([area, parts]);
+  const N = AMC.num;
+  if (W) {
+    const pp = dash.params(); const pre = pp.ga_start && pp.ga_start > pp.start ? 'Since ' + AMC.date(pp.ga_start) + ', ' : '';
+    add('Web', [pre, N('web_kpis', 'users', 0, W.users, 'int'), ' users (', N('web_kpis', 'newUsers', 0, W.newUsers, 'int'), ' new) made ', N('web_kpis', 'sessions', 0, W.sessions, 'int'), ' visits, and ', N('web_kpis', 'engagementRate', 0, W.engagementRate, 'pct'), ' of visits were engaged.']);
+    if (W.topChannel) add('Web', [W.topChannel + ' brought the most visits: ', N('web_kpis', 'topChannelSessions', 0, W.topChannelSessions, 'int'), ' (', N('web_kpis', 'topChannelShare', 0, W.topChannelShare, 'pct'), ' of all visits).']);
+    add('Web', ['Visitors clicked Join ', N('web_kpis', 'hubJoinClicks', 0, W.hubJoinClicks, 'int'), ' times and signed up for the newsletter ', N('web_kpis', 'emailSignups', 0, W.emailSignups, 'int'), ' times on the site.']);
+    if (W.sessionsFirstHalf || W.sessionsSecondHalf) {
+      const dir = W.sessionsSecondHalf > W.sessionsFirstHalf ? 'rose' : W.sessionsSecondHalf < W.sessionsFirstHalf ? 'fell' : 'held steady';
+      add('Web', ['Visits ' + dir + ' from ', N('web_kpis', 'sessionsFirstHalf', 0, W.sessionsFirstHalf, 'int'), ' in the first half of the range to ', N('web_kpis', 'sessionsSecondHalf', 0, W.sessionsSecondHalf, 'int'), ' in the second half.']);
+    }
+  }
+  if (E) {
+    if (E.campaigns) add('Email', [N('email_kpis', 'campaigns', 0, E.campaigns, 'int'), E.campaigns === 1 ? ' campaign reached ' : ' campaigns reached ', N('email_kpis', 'delivered', 0, E.delivered, 'int'), ' inboxes: ', N('email_kpis', 'openRate', 0, E.openRate, 'pct'), ' opened and ', N('email_kpis', 'clickRate', 0, E.clickRate, 'pct'), ' clicked.']);
+    else add('Email', ['No campaigns were sent in this range. The Master List has ', N('email_kpis', 'subscribers', 0, E.subscribers, 'int'), ' subscribers.']);
+    if (E.hardBounceRate > 2) add('Email', [N('email_kpis', 'hardBounces', 0, E.hardBounces, 'int'), ' emails hard-bounced (', N('email_kpis', 'hardBounceRate', 0, E.hardBounceRate, 'pct'), ' of sends), above the 2% safe limit.']);
+  }
+  if (S) {
+    add('Social', ['Instagram and Facebook have ', N('social_kpis', 'followers', 0, S.followers, 'int'), ' followers (', N('social_kpis', 'followerGrowth', 0, S.followerGrowth, 'signed'), ' in this range), with a ', N('social_kpis', 'engagementRate', 0, S.engagementRate, 'pct'), ' engagement rate.']);
+    if (P.length) {
+      const t = P[0];
+      add('Social', ['Top post (' + t.platform + ', ' + AMC.date(t.date) + '): “' + (t.preview.length > 70 ? t.preview.slice(0, 70) + '…' : t.preview) + '” with ', N('social_posts', 'engagement', 'postId=' + AMC.enc(t.postId), t.engagement, 'int'), ' engagements.']);
+    }
+    add('Social', ['Social sent ', N('social_kpis', 'socialVisits', 0, S.socialVisits, 'int'), ' visits to the website (', N('social_kpis', 'socialShare', 0, S.socialShare, 'pct'), ' of all visits).']);
+  }
+  const only = el.dataset.area;
+  const shown = only ? items.filter(([area]) => area === only) : items;
+  if (!shown.length) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'amc-empty', textContent: 'No data loaded yet.' })); return; }
+  el.replaceChildren(...shown.map(([area, parts]) => {
+    const li = document.createElement('li');
+    const tag = document.createElement('span'); tag.className = 'amc-tag'; tag.dataset.area = area; tag.textContent = area;
+    const txt = AMC.fill(document.createElement('span'), parts);
+    li.append(tag, txt); return li;
+  }));
+});
+
+dash.draw('actions', (el) => {
+  const ids = ['web_kpis', 'email_kpis', 'social_kpis', 'social_posts'];
+  if (ids.some((id) => dash.data(id).status === 'loading')) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const W = dash.data('web_kpis').status === 'ok' ? dash.data('web_kpis').data[0] : null;
+  const E = dash.data('email_kpis').status === 'ok' ? dash.data('email_kpis').data[0] : null;
+  const S = dash.data('social_kpis').status === 'ok' ? dash.data('social_kpis').data[0] : null;
+  const P = dash.data('social_posts').status === 'ok' ? dash.data('social_posts').data : [];
+  const N = AMC.num; const days = AMC.days();
+  const c = []; // [priority, title, parts]
+  if (E && E.hardBounceRate > 2) c.push([1, 'Clean the email list.', [' ', N('email_kpis', 'hardBounces', 0, E.hardBounces, 'int'), ' addresses hard-bounced (', N('email_kpis', 'hardBounceRate', 0, E.hardBounceRate, 'pct'), ' of sends). Remove them in Brevo before the next send so inbox providers keep trusting AMC’s emails.']]);
+  if (S && S.posts < Math.max(2, Math.round((days / 7) * 2))) c.push([1, 'Post on a steady rhythm.', [' Only ', N('social_kpis', 'posts', 0, S.posts, 'int'), ' posts went out in ' + days + ' days. Plan 2–3 a week in Planable, leaning on Instagram (', N('social_kpis', 'igEngagementRate', 0, S.igEngagementRate, 'pct'), ' engagement rate).']]);
+  if (S && S.daysSinceSync !== null && S.daysSinceSync > 3) c.push([2, 'Refresh social stats.', [' Planable last synced analytics on ' + AMC.date(S.lastSynced) + ', so recent posts may be missing. Open Analytics in Planable to refresh, then reload this page.']]);
+  if (W && E && E.clickers > 0 && W.emailSessions === 0) c.push([2, 'Tag every email link.', [' Emails earned ', N('email_kpis', 'clickers', 0, E.clickers, 'int'), ' clickers, but Google Analytics shows ', N('web_kpis', 'emailSessions', 0, W.emailSessions, 'int'), ' visits from Email. Check that Google Analytics tracking is turned on in each Brevo campaign’s settings so email visits are credited.']]);
+  if (E && E.campaigns && E.openRate >= 30 && E.clickRate < 5) c.push([2, 'Turn opens into clicks.', [' Emails are opened (', N('email_kpis', 'openRate', 0, E.openRate, 'pct'), ') but rarely clicked (', N('email_kpis', 'clickRate', 0, E.clickRate, 'pct'), '). Lead with one clear button, such as Join the hub, in the first screen of each email.']]);
+  if (W && W.users > 0 && W.joinRate < 15) c.push([2, 'Make Join easier to find.', [' Join was clicked ', N('web_kpis', 'hubJoinClicks', 0, W.hubJoinClicks, 'int'), ' times by ', N('web_kpis', 'users', 0, W.users, 'int'), ' users. Put a Join the hub button above the fold on the home page and on every event page.']]);
+  if (W && W.users > 0 && W.joinRate >= 15) c.push([3, 'Follow Join clicks through.', [' Join clicks are healthy (', N('web_kpis', 'joinRate', 0, W.joinRate, 'pct'), ' of users). Compare them with new hub profiles each check-in to spot drop-off in sign-up.']]);
+  if (S && S.socialShare < 20) c.push([2, 'Drive social followers to the site.', [' Social sent ', N('social_kpis', 'socialVisits', 0, S.socialVisits, 'int'), ' visits (', N('social_kpis', 'socialShare', 0, S.socialShare, 'pct'), ' of traffic). Add the site link to the Instagram bio and link stickers in Stories, and include it in Facebook posts.']]);
+  if (W && W.emailSignups < 5) c.push([3, 'Grow newsletter sign-ups.', [' The site logged ', N('web_kpis', 'emailSignups', 0, W.emailSignups, 'int'), ' newsletter sign-ups. Add the form to the footer and event pages, and collect emails in person at meetups.']]);
+  if (P.length) c.push([3, 'Repeat what worked.', [' The top post (' + P[0].platform + ', ' + AMC.date(P[0].date) + ') earned ', N('social_posts', 'engagement', 'postId=' + AMC.enc(P[0].postId), P[0].engagement, 'int'), ' engagements: “' + (P[0].preview.length > 60 ? P[0].preview.slice(0, 60) + '…' : P[0].preview) + '” Make more posts with the same message and format.']]);
+  if (S && S.fbFollowers < 25) c.push([3, 'Build the Facebook page.', [' Facebook has ', N('social_kpis', 'fbFollowers', 0, S.fbFollowers, 'int'), ' followers vs ', N('social_kpis', 'igFollowers', 0, S.igFollowers, 'int'), ' on Instagram. Invite board members’ and partners’ networks to like it, and cross-post from Instagram.']]);
+  if (E && E.unsubscribeRate > 1) c.push([3, 'Watch unsubscribes.', [' ', N('email_kpis', 'unsubscribes', 0, E.unsubscribes, 'int'), ' people unsubscribed (', N('email_kpis', 'unsubscribeRate', 0, E.unsubscribeRate, 'pct'), '). Space sends out and keep each email to one main ask.']]);
+  if (W && W.avgEngagementSec > 0 && W.avgEngagementSec < 45) c.push([4, 'Give visitors more to explore.', [' Visitors spend ', N('web_kpis', 'avgEngagementSec', 0, W.avgEngagementSec, 'dur'), ' on average. Link event pages to artist stories and the hub so each visit goes further.']]);
+  if (W && W.organicSearchShare >= 20) c.push([4, 'Keep feeding search.', [' Search brought ', N('web_kpis', 'organicSearchSessions', 0, W.organicSearchSessions, 'int'), ' visits (', N('web_kpis', 'organicSearchShare', 0, W.organicSearchShare, 'pct'), '). Keep event and artist pages fresh with names, places and dates people search for.']]);
+  c.push([9, 'Set targets for next month.', [' Add a goal for users, hub join clicks, open rate and follower growth so the monthly report can show goals vs. results.']]);
+  const pick = c.sort((a, b) => a[0] - b[0]).slice(0, 5);
+  el.replaceChildren(...pick.map(([, title, parts]) => {
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    const b = document.createElement('b'); b.textContent = title;
+    span.append(b);
+    parts.forEach((p) => span.append(typeof p === 'string' ? document.createTextNode(p) : p));
+    li.append(span); return li;
+  }));
+});
+</script>
+
+<script>
+/* Website charts and table */
+dash.draw('web-trend', (el) => {
+  const d = dash.data('ga_daily');
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); el.replaceChildren(); return; }
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty amc-error', textContent: 'Daily website data didn’t load.' })); return; }
+  if (d.status !== 'ok' || !d.data.length) { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty', textContent: 'No website visits in this range.' })); return; }
+  const p = dash.params();
+  const byDate = new Map(d.data.map((r) => [String(r.date), r]));
+  const rows = [];
+  for (let t = new Date((p.ga_start || p.start) + 'T00:00:00Z'); t <= new Date(p.end + 'T00:00:00Z'); t = new Date(t.getTime() + 864e5)) {
+    const k = t.toISOString().slice(0, 10); const r = byDate.get(k) || {};
+    rows.push({ date: k, sessions: Number(r.sessions) || 0, totalusers: Number(r.totalusers) || 0 });
+  }
+  AMC.lineChart(el, rows, { x: 'date', label: 'Daily sessions and users on the website', series: [
+    { key: 'sessions', label: 'Sessions', color: 'var(--amc-slate)' }, { key: 'totalusers', label: 'Users', color: 'var(--amc-gold)' }] });
+});
+
+dash.draw('channels', (el) => {
+  const d = dash.data('ga_channels');
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); el.replaceChildren(); return; }
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty amc-error', textContent: 'Channel data didn’t load.' })); return; }
+  if (d.status !== 'ok' || !d.data.length) { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty', textContent: 'No visits in this range.' })); return; }
+  const rows = d.data.map((r) => ({ ch: r.session_default_channel_group, v: Number(r.sessions) || 0, u: Number(r.totalusers) || 0 })).sort((a, b) => b.v - a.v);
+  const W = Math.max(260, el.clientWidth), bh = 26, gap = 10;
+  const svg = d3.create('svg').attr('role', 'img').attr('aria-label', 'Sessions by channel');
+  const tmp = svg.append('g');
+  const labelW = Math.min(W * 0.42, 10 + d3.max(rows, (r) => r.ch.length) * 7.2);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) || 1]).range([0, W - labelW - 48]);
+  const H = rows.length * (bh + gap);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  tmp.remove();
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`);
+  g.append('text').attr('x', 0).attr('y', bh / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text((r) => r.ch);
+  g.append('rect').attr('x', labelW).attr('height', bh).attr('rx', 2).attr('width', (r) => Math.max(2, x(r.v))).style('fill', (r, i) => (i === 0 ? 'var(--amc-slate)' : 'var(--amc-cool)'));
+  g.append('text').attr('x', (r) => labelW + Math.max(2, x(r.v)) + 6).attr('y', bh / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums').text((r) => d3.format(',')(r.v));
+  const tip = document.createElement('div'); tip.className = 'amc-tip'; tip.hidden = true;
+  g.on('pointermove', (ev, r) => {
+    const a = document.createElement('div'); a.textContent = r.ch;
+    const b = document.createElement('div'); const k = document.createElement('span'); k.textContent = 'Sessions: '; b.append(k, d3.format(',')(r.v));
+    const c2 = document.createElement('div'); const k2 = document.createElement('span'); k2.textContent = 'Users: '; c2.append(k2, d3.format(',')(r.u));
+    tip.replaceChildren(a, b, c2); tip.hidden = false;
+    const [px, py] = d3.pointer(ev, el); tip.style.left = Math.min(px + 12, el.clientWidth - tip.offsetWidth) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px';
+  }).on('pointerleave', () => { tip.hidden = true; });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('conversions', (el) => {
+  const d = dash.data('ga_events');
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Event data didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok') { msg('—'); return; }
+  const labels = [['join_click', 'Hub join click'], ['join_community_header_click', 'Hub join click (header)'], ['newsletter_signup', 'Newsletter sign-up'], ['newsletter_header_click', 'Newsletter link click (header)'], ['gig_submit', 'Gig submitted'], ['partner_inquiry_submit', 'Partner inquiry sent'], ['partner_email_click', 'Partner email click'], ['form_start', 'Form started']];
+  const rows = labels.map(([k, l]) => [l, d.data.find((r) => r.event_name === k)]).filter(([, r]) => r);
+  if (!rows.length) { msg('No sign-ups or key clicks in this range.'); return; }
+  el.replaceChildren(...rows.map(([l, r]) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.event_name;
+    const a = document.createElement('td'); a.textContent = l;
+    const b = document.createElement('td'); b.textContent = r.event_name; b.style.color = 'var(--color-fg-muted)';
+    const c = document.createElement('td'); c.className = 'r'; c.textContent = d3.format(',')(Number(r.event_count) || 0);
+    tr.append(a, b, c); return tr;
+  }));
+});
+</script>
+
+<script>
+/* Email table */
+dash.draw('campaigns', (el) => {
+  const d = dash.data('email_table');
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Brevo campaigns didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok') { msg('—'); return; }
+  if (!d.data.length) { msg('No campaigns were sent in this range.'); return; }
+  el.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    tr.append(cell(r.name, 'amc-wrap'), cell(AMC.date(r.sentDate)), cell(AMC.fmt(r.delivered, 'int'), 'r'), cell(AMC.fmt(r.openRate, 'pct'), 'r'),
+      cell(AMC.fmt(r.listClickers, 'int'), 'r'), cell(AMC.fmt(r.clickRate, 'pct'), 'r'), cell(AMC.fmt(r.unsubscribes, 'int'), 'r'), cell(AMC.fmt(r.hardBounces, 'int'), 'r'));
+    return tr;
+  }));
+});
+</script>
+
+<script>
+/* Social tables and chart */
+dash.draw('pages', (el) => {
+  const d = dash.data(el.closest('table').dataset.source);
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Account metrics from Windsor.ai didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok') { msg('—'); return; }
+  if (!d.data.length) { msg('No account metrics for this range.'); return; }
+  el.replaceChildren(...d.data.slice().sort((a, b) => b.followers - a.followers).map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.page;
+    const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    tr.append(cell(r.page), cell(AMC.fmt(r.followers, 'int'), 'r'), cell(AMC.fmt(r.reach, 'int'), 'r'), cell(AMC.fmt(r.impressions, 'int'), 'r'), cell(AMC.fmt(r.engagement, 'int'), 'r'), cell(AMC.fmt(r.engagementRate, 'pct'), 'r'), cell(r.linkClicks === null ? '—' : AMC.fmt(r.linkClicks, 'int'), 'r'));
+    return tr;
+  }));
+});
+dash.draw('synced', (el) => {
+  el.textContent = 'Account numbers come straight from Facebook and Instagram through Windsor.ai. Instagram doesn’t report link clicks for posts, and its follower history comes from Planable.';
+});
+dash.draw('ig-followers', (el) => {
+  const d = dash.data('ig_trend');
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); el.replaceChildren(); return; }
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty amc-error', textContent: 'Follower history didn’t load.' })); return; }
+  if (d.status !== 'ok' || !d.data.length) { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty', textContent: 'No follower history recorded in this range.' })); return; }
+  const rows = d.data.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const lo = d3.min(rows, (r) => r.followers), hi = d3.max(rows, (r) => r.followers);
+  const padv = Math.max(2, Math.ceil((hi - lo) * 0.2));
+  AMC.lineChart(el, rows, { x: 'date', height: 200, label: 'Instagram followers by day', yDomain: [Math.max(0, lo - padv), hi + padv], series: [{ key: 'followers', label: 'Followers', color: 'var(--amc-slate)' }] });
+});
+dash.draw('posts', (el) => {
+  const d = dash.data(el.closest('table').dataset.source);
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Planable post metrics didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok') { msg('—'); return; }
+  if (!d.data.length) { msg('No published posts with metrics in this range.'); return; }
+  const rows = d.data.length > 6 ? d.data.slice(0, 3).concat(d.data.slice(-3)) : d.data;
+  el.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.postId;
+    const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    const rank = document.createElement('td'); const badge = document.createElement('span');
+    badge.className = 'amc-badge ' + (r.rankLabel === 'Top' || r.rank <= 3 && d.data.length > 6 ? 'top' : r.rankLabel === 'Bottom' || (d.data.length > 6 && r.rank > d.data.length - 3) ? 'bottom' : '');
+    badge.textContent = r.rankLabel; rank.append(badge);
+    tr.append(rank, cell(r.platform), cell(AMC.date(r.date)), cell(r.preview.length > 120 ? r.preview.slice(0, 120) + '…' : r.preview, 'amc-wrap'),
+      cell(AMC.fmt(r.impressions, 'int'), 'r'), cell(AMC.fmt(r.engagement, 'int'), 'r'), cell(r.engRate === null ? '—' : AMC.fmt(r.engRate, 'pct'), 'r'));
+    return tr;
+  }));
+});
+</script>
+
+<script>
+/* Organization switch (AMC / Bristol Sessions Nights) and AMC page tabs */
+(function () {
+  const amcPages = ['overview', 'web', 'email', 'social'];
+  let lastAmc = 'overview';
+  const show = (name, link) => {
+    if (name !== 'bsn' && !amcPages.includes(name)) name = 'overview';
+    const isB = name === 'bsn';
+    if (!isB) lastAmc = name;
+    document.querySelectorAll('.amc').forEach((r) => r.classList.toggle('is-bsn', isB));
+    document.querySelectorAll('.amc-page').forEach((sec) => { sec.hidden = sec.id !== name; });
+    document.querySelectorAll('.amc-tab').forEach((t) => { t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'); t.tabIndex = t.dataset.tab === name ? 0 : -1; });
+    document.querySelectorAll('.amc-brand').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.brand === 'bsn') === isB ? 'true' : 'false'));
+    if (link) dash.setLink(name);
+  };
+  document.querySelectorAll('.amc-brand').forEach((b) => b.addEventListener('click', () => {
+    const isB = b.dataset.brand === 'bsn';
+    const p = dash.params(); const first = isB ? AMC.firstDay.bsn : AMC.firstDay.amc;
+    if ((p.start === AMC.firstDay.amc || p.start === AMC.firstDay.bsn) && p.start !== first) dash.setParams({ start: first, ga_start: AMC.gaStart(first) });
+    show(isB ? 'bsn' : lastAmc, true);
+  }));
+  document.querySelectorAll('.amc-tab').forEach((t) => {
+    t.addEventListener('click', () => show(t.dataset.tab, true));
+    t.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      const tabs = Array.from(document.querySelectorAll('.amc-tab'));
+      const i = tabs.indexOf(t); const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); show(next.dataset.tab, true);
+    });
+  });
+  document.querySelectorAll('.amc-more').forEach((b) => b.addEventListener('click', () => {
+    show(b.dataset.goto, true);
+    const nav = document.querySelector('#tabs'); if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  show((location.hash || '').replace('#', ''), false);
+  window.addEventListener('hashchange', () => show((location.hash || '').replace('#', ''), false));
+  let before = null;
+  window.addEventListener('beforeprint', () => {
+    const cur = Array.from(document.querySelectorAll('.amc-page')).find((p) => !p.hidden);
+    if (!cur || cur.id === 'bsn') return;
+    if (before === null) before = cur;
+    document.querySelectorAll('.amc-page').forEach((p) => { if (amcPages.includes(p.id)) p.hidden = false; });
+  });
+  window.addEventListener('afterprint', () => { if (before) show(before.id, false); before = null; });
+})();
+</script>
+
+<script>
+/* Bristol Sessions Nights: loaders, calculations and drawings */
+dash.loader('bsn_posts', { description: 'Reads Planable’s per-post metrics (its answer is wrapped as text), fetching further pages when a page comes back full, into one row per post.', fn: async ({ answer, call, args }) => {
+  const parse = (x) => { if (typeof x === 'string') { const m = x.match(/<untrusted-data-[^>]*>([\s\S]*?)<\/untrusted-data-/); x = JSON.parse(m ? m[1] : x); } if (x && x.error) throw new Error(typeof x.error === 'string' ? x.error : x.error.message); return x || {}; };
+  let a = parse(answer); let items = (a.items || []).slice(); const lim = Number(args.limit) || 100;
+  for (let i = 0; i < 20 && (a.items || []).length >= lim; i++) { a = parse(await call('get_post_metrics', Object.assign({}, args, { offset: items.length }))); items = items.concat(a.items || []); }
+  const names = { '2C9ncxhYfvut9Kt8b': 'Facebook', '4JjP2ZxndbNPNCvfg': 'Instagram' };
+  return items.map((p) => {
+    const m = p.metrics || {};
+    return { postId: p.postId, platform: names[p.pageId] || p.pageType, date: p.scheduledAt || '',
+      preview: String(p.textPreview || '(no caption)').replace(/\s+/g, ' ').trim(),
+      impressions: Number(m.impressions) || 0, views: Number(m.views) || 0, engagement: Number(m.engagement) || 0,
+      likes: Number(m.likes) || 0, comments: Number(m.comments) || 0, shares: Number(m.shares) || 0 };
+  });
+} });
+dash.loader('bsn_ig_trend', { description: 'Reads the account’s own daily follower series from Planable.', fn: ({ answer }) => {
+  let a = answer;
+  if (typeof a === 'string') { const m = a.match(/<untrusted-data-[^>]*>([\s\S]*?)<\/untrusted-data-/); a = JSON.parse(m ? m[1] : a); }
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  const own = ((a && a.items) || []).find((s) => s.isOwn) || { points: [] };
+  return (own.points || []).map((p) => ({ date: String(p.date).slice(0, 10), followers: Number(p.followers) || 0, engagement: Number(p.engagement) || 0 }));
+} });
+
+dash.calc('bsn_social_posts', {
+  title: 'BSN posts ranked',
+  description: 'Bristol Sessions Nights posts in the selected dates ranked by engagement, with engagement rate (engagement ÷ impressions).',
+  inputs: ['bsn_posts'],
+  fn: (posts) => {
+    const r = posts.slice().sort((x, y) => (y.engagement - x.engagement) || (y.impressions - x.impressions));
+    return r.map((p, i) => ({
+      postId: p.postId, rank: i + 1,
+      rankLabel: r.length > 1 && i === r.length - 1 ? 'Bottom' : i === 0 ? 'Top' : '#' + (i + 1),
+      platform: p.platform, date: p.date, preview: p.preview, impressions: p.impressions, engagement: p.engagement, comments: p.comments,
+      engRate: p.impressions ? (p.engagement / p.impressions) * 100 : null,
+    }));
+  },
+});
+
+dash.calc('bsn_social_kpis', {
+  title: 'BSN social KPIs',
+  description: 'Bristol Sessions Nights Instagram and Facebook totals for the selected dates, follower change, and how concentrated engagement is.',
+  inputs: ['bsn_pages', 'bsn_ig_trend', 'bsn_fb_trend', 'bsn_posts'],
+  fn: (pages, igTrend, fbTrend, posts) => {
+    const n = (v) => Number(v) || 0;
+    const page = (name) => pages.find((p) => p.page === name) || {};
+    const growth = (t) => { const s = t.slice().sort((a, b) => a.date.localeCompare(b.date)); return s.length ? n(s[s.length - 1].followers) - n(s[0].followers) : 0; };
+    const impressions = pages.reduce((s, p) => s + n(p.impressions), 0);
+    const engagement = pages.reduce((s, p) => s + n(p.engagement), 0);
+    const postEng = posts.reduce((s, p) => s + n(p.engagement), 0);
+    const comments = posts.reduce((s, p) => s + n(p.comments), 0);
+    const top = posts.slice().sort((a, b) => n(b.engagement) - n(a.engagement))[0];
+    const last = pages.map((p) => p.lastMetricAt).filter(Boolean).sort().pop() || '';
+    const p = dash.params();
+    const days = Math.max(1, Math.round((new Date(p.end + 'T00:00:00Z') - new Date(p.start + 'T00:00:00Z')) / 864e5) + 1);
+    const ig = page('Instagram'), fb = page('Facebook');
+    return [{
+      followers: pages.reduce((s, x) => s + n(x.followers), 0), igFollowers: n(ig.followers), fbFollowers: n(fb.followers),
+      followerGrowth: growth(igTrend) + growth(fbTrend), igGrowth: growth(igTrend), fbGrowth: growth(fbTrend),
+      posts: posts.length, postsPerAccountWeek: pages.length ? (posts.length / pages.length) / (days / 7) : 0,
+      impressions, engagement, engagementRate: impressions ? (engagement / impressions) * 100 : 0,
+      igEngagementRate: n(ig.engagementRate), fbEngagementRate: n(fb.engagementRate), igReach: ig.reach === null || ig.reach === undefined ? 0 : n(ig.reach),
+      postEngagement: postEng, comments, commentShare: postEng ? (comments / postEng) * 100 : 0,
+      linkClicks: pages.reduce((s, x) => s + n(x.linkClicks), 0), reach: pages.reduce((s, x) => s + n(x.reach), 0), fbPageViews: n(fb.pageViews),
+      topPostShare: postEng && top ? (n(top.engagement) / postEng) * 100 : 0,
+      lastSynced: last ? last.slice(0, 10) : '',
+      daysSinceSync: last ? Math.max(0, Math.round((new Date(p.end + 'T00:00:00Z') - new Date(last.slice(0, 10) + 'T00:00:00Z')) / 864e5)) : null,
+    }];
+  },
+});
+
+dash.draw('bsn-headline', (el) => {
+  const k = dash.data('bsn_social_kpis');
+  if (k.status === 'loading') { el.classList.add('dash-skeleton'); el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  if (k.status !== 'ok' || !k.data[0]) { el.textContent = 'The numbers didn’t load. Check the Planable connection in Sources.'; return; }
+  const K = k.data[0]; const N = AMC.num;
+  AMC.fill(el, ['In these ' + AMC.days() + ' days, Bristol Sessions Nights published ', N('bsn_social_kpis', 'posts', 0, K.posts, 'int'), K.posts === 1 ? ' post' : ' posts',
+    ' that drew ', N('bsn_social_kpis', 'impressions', 0, K.impressions, 'int'), ' impressions and ', N('bsn_social_kpis', 'engagement', 0, K.engagement, 'int'), ' engagements.']);
+});
+
+dash.draw('bsn-takeaways', (el) => {
+  const k = dash.data('bsn_social_kpis'), pp = dash.data('bsn_social_posts');
+  if (k.status === 'loading' || pp.status === 'loading') { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const K = k.status === 'ok' ? k.data[0] : null; const P = pp.status === 'ok' ? pp.data : [];
+  const N = AMC.num; const items = [];
+  const add = (area, parts) => items.push([area, parts]);
+  const short = (t, n) => (t.length > n ? t.slice(0, n) + '…' : t);
+  if (K) {
+    add('Social', ['The two accounts have ', N('bsn_social_kpis', 'followers', 0, K.followers, 'int'), ' followers (', N('bsn_social_kpis', 'followerGrowth', 0, K.followerGrowth, 'signed'), ' in this range) and a ', N('bsn_social_kpis', 'engagementRate', 0, K.engagementRate, 'pct'), ' engagement rate.']);
+    add('Facebook', ['Facebook: ', N('bsn_social_kpis', 'fbFollowers', 0, K.fbFollowers, 'int'), ' followers (', N('bsn_social_kpis', 'fbGrowth', 0, K.fbGrowth, 'signed'), '), ', N('bsn_social_kpis', 'fbEngagementRate', 0, K.fbEngagementRate, 'pct'), ' engagement rate.']);
+    add('Instagram', ['Instagram: ', N('bsn_social_kpis', 'igFollowers', 0, K.igFollowers, 'int'), ' followers (', N('bsn_social_kpis', 'igGrowth', 0, K.igGrowth, 'signed'), '), ', N('bsn_social_kpis', 'igEngagementRate', 0, K.igEngagementRate, 'pct'), ' engagement rate, reaching ', N('bsn_social_kpis', 'igReach', 0, K.igReach, 'int'), ' accounts.']);
+  }
+  if (P.length) {
+    const t = P[0];
+    const parts = ['Top post (' + t.platform + ', ' + AMC.date(t.date) + '): “' + short(t.preview, 70) + '” with ', N('bsn_social_posts', 'engagement', 'postId=' + AMC.enc(t.postId), t.engagement, 'int'), ' engagements'];
+    if (K && K.topPostShare >= 25) parts.push(', ', N('bsn_social_kpis', 'topPostShare', 0, K.topPostShare, 'pct'), ' of all post engagement');
+    parts.push('.');
+    add('Social', parts);
+    if (P.length > 1) { const b = P[P.length - 1]; add('Social', ['Lowest post (' + b.platform + ', ' + AMC.date(b.date) + '): “' + short(b.preview, 60) + '” with ', N('bsn_social_posts', 'engagement', 'postId=' + AMC.enc(b.postId), b.engagement, 'int'), ' engagements.']); }
+  }
+  if (!items.length) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'amc-empty', textContent: 'No data loaded yet.' })); return; }
+  el.replaceChildren(...items.map(([area, parts]) => {
+    const li = document.createElement('li');
+    const tag = document.createElement('span'); tag.className = 'amc-tag'; tag.dataset.area = area; tag.textContent = area;
+    li.append(tag, AMC.fill(document.createElement('span'), parts)); return li;
+  }));
+});
+
+dash.draw('bsn-actions', (el) => {
+  const k = dash.data('bsn_social_kpis'), pp = dash.data('bsn_social_posts');
+  if (k.status === 'loading' || pp.status === 'loading' || dash.data('bsn_audience').status === 'loading') { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const K = k.status === 'ok' ? k.data[0] : null; const P = pp.status === 'ok' ? pp.data : [];
+  const N = AMC.num; const c = [];
+  const short = (t, n) => (t.length > n ? t.slice(0, n) + '…' : t);
+  if (K && K.daysSinceSync !== null && K.daysSinceSync > 3) c.push([1, 'Refresh social stats.', [' Planable last synced analytics on ' + AMC.date(K.lastSynced) + ', so recent posts may be missing. Open Analytics in Planable to refresh, then reload this page.']]);
+  if (K && P.length && K.topPostShare >= 40) c.push([1, 'Build on the breakout post.', [' One post (“' + short(P[0].preview, 50) + '”) drove ', N('bsn_social_kpis', 'topPostShare', 0, K.topPostShare, 'pct'), ' of all post engagement. Plan a regular series of 1927 Bristol Sessions family and artist history stories in the same style.']]);
+  else if (P.length) c.push([2, 'Repeat what worked.', [' The top post (' + P[0].platform + ', ' + AMC.date(P[0].date) + ') earned ', N('bsn_social_posts', 'engagement', 'postId=' + AMC.enc(P[0].postId), P[0].engagement, 'int'), ' engagements: “' + short(P[0].preview, 60) + '” Make more posts with the same subject and format.']]);
+  if (K && K.postsPerAccountWeek < 2) c.push([1, 'Post on a steady rhythm.', [' Only ', N('bsn_social_kpis', 'posts', 0, K.posts, 'int'), ' posts went out in ' + AMC.days() + ' days. Aim for 2–3 a week on each account, leading up to each Night.']]);
+  if (K && K.igEngagementRate > 0 && K.fbEngagementRate > 0) {
+    const igLow = K.igEngagementRate < K.fbEngagementRate;
+    c.push([2, igLow ? 'Lift Instagram engagement.' : 'Lift Facebook engagement.', [' Instagram’s engagement rate is ', N('bsn_social_kpis', 'igEngagementRate', 0, K.igEngagementRate, 'pct'), ' vs ', N('bsn_social_kpis', 'fbEngagementRate', 0, K.fbEngagementRate, 'pct'), ' on Facebook. ' + (igLow ? 'Invite performing artists as Instagram collaborators and use Reels of live moments from the Listening Room.' : 'Post short live clips and photo albums from each Night, and tag the performers and venue.')]]);
+  }
+  if (K && K.followerGrowth <= 0) c.push([2, 'Grow the audience.', [' Followers changed by ', N('bsn_social_kpis', 'followerGrowth', 0, K.followerGrowth, 'signed'), ' in this range. Run a ticket giveaway that asks people to follow and tag a friend.']]);
+  else if (K) c.push([3, 'Convert new followers to ticket buyers.', [' Followers grew by ', N('bsn_social_kpis', 'followerGrowth', 0, K.followerGrowth, 'signed'), '. Follow up with a pinned post for the next Night with the date, lineup and ticket link.']]);
+  if (K && K.posts && K.commentShare < 3) c.push([3, 'Spark more conversation.', [' Comments are only ', N('bsn_social_kpis', 'commentShare', 0, K.commentShare, 'pct'), ' of post engagement. End captions with a question, such as asking people to name a favorite song or Bristol Sessions artist.']]);
+  if (P.length > 2) { const b = P[P.length - 1]; c.push([3, 'Rethink low performers.', [' The lowest post (' + b.platform + ', ' + AMC.date(b.date) + ') earned ', N('bsn_social_posts', 'engagement', 'postId=' + AMC.enc(b.postId), b.engagement, 'int'), ' engagements. Pair text-heavy posts with a strong photo or video and shorten the first line.']]); }
+  const AU = dash.data('bsn_audience').status === 'ok' ? dash.data('bsn_audience').data[0] : null;
+  if (AU && AU.followersPlaced && AU.age55Share >= 40) c.push([2, 'Speak to the core audience, and grow younger fans.', [' ', N('bsn_audience', 'age55Share', 0, AU.age55Share, 'pct'), ' of Instagram followers are 55+. Keep the history-rich storytelling they respond to, and test Reels featuring younger performers to reach the ', N('bsn_audience', 'under35Share', 0, AU.under35Share, 'pct'), ' under 35.']]);
+  if (AU && AU.followersPlaced && AU.localShare < 60) c.push([3, 'Market to visitors from outside the region.', [' ', N('bsn_audience', 'localShare', 0, AU.localShare, 'pct'), ' of followers are local; the rest are spread out (' + AU.outsideTopCity + ' leads). Pair Night announcements with travel and lodging tips for out-of-town fans.']]);
+  c.push([5, 'Track ticket traffic from social.', [' Planable doesn’t report link clicks. Add UTM tags to bristolsessionsfestival.com links and connect the BSN website’s Google Analytics so social-to-ticket traffic shows up here.']]);
+  c.push([9, 'Set targets for next month.', [' Add goals for follower growth, engagement rate and posts per week so the monthly report can show goals vs. results.']]);
+  const pick = c.sort((a, b) => a[0] - b[0]).slice(0, 5);
+  el.replaceChildren(...pick.map(([, title, parts]) => {
+    const li = document.createElement('li'); const span = document.createElement('span');
+    const b = document.createElement('b'); b.textContent = title; span.append(b);
+    parts.forEach((p) => span.append(typeof p === 'string' ? document.createTextNode(p) : p));
+    li.append(span); return li;
+  }));
+});
+
+dash.draw('bsn-followers', (el) => {
+  const ig = dash.data('bsn_ig_trend'), fb = dash.data('bsn_fb_trend');
+  if (ig.status === 'loading' || fb.status === 'loading') { el.classList.add('dash-skeleton'); el.replaceChildren(); return; }
+  el.classList.remove('dash-skeleton');
+  if (ig.status === 'error' && fb.status === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty amc-error', textContent: 'Follower history didn’t load.' })); return; }
+  const igRows = ig.status === 'ok' ? ig.data : [], fbRows = fb.status === 'ok' ? fb.data : [];
+  const dates = Array.from(new Set(igRows.map((r) => r.date).concat(fbRows.map((r) => r.date)))).sort();
+  if (!dates.length) { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty', textContent: 'No follower history recorded in this range.' })); return; }
+  const im = new Map(igRows.map((r) => [r.date, r.followers])), fm = new Map(fbRows.map((r) => [r.date, r.followers]));
+  let li = null, lf = null;
+  const rows = dates.map((d) => { if (im.has(d)) li = im.get(d); if (fm.has(d)) lf = fm.get(d); return { date: d, ig: li === null ? 0 : li, fb: lf === null ? 0 : lf }; });
+  const vals = rows.flatMap((r) => [r.ig, r.fb]);
+  const hi = d3.max(vals);
+  AMC.lineChart(el, rows, { x: 'date', height: 220, label: 'Bristol Sessions Nights followers by day on Facebook and Instagram', yDomain: [0, hi * 1.1 || 1], series: [
+    { key: 'fb', label: 'Facebook', color: 'var(--amc-slate)' }, { key: 'ig', label: 'Instagram', color: 'var(--amc-gold)' }] });
+});
+</script>
+
+<script>
+/* Audience and segmentation: loaders, calculations and drawings */
+(function () {
+  const windsor = async ({ answer, call, args }) => {
+    let a = answer;
+    for (let i = 0; i < 6 && a && a.status === 'pending'; i++) a = await call('get_data', args, { poll: true });
+    if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+    if (!a || a.status !== 'done') throw new Error('Windsor.ai is still preparing this report. Refresh in a minute.');
+    return a.data || [];
+  };
+  const desc = 'Waits for Windsor.ai if the report is still being prepared, then reads its rows.';
+  ['ga_geo', 'ga_tech', 'amc_ig_demo', 'amc_ig_city', 'bsn_ig_demo', 'bsn_ig_city'].forEach((id) => dash.loader(id, { description: desc, fn: windsor }));
+})();
+
+dash.loader('brevo_contacts', { description: 'Reads every AMC Master List contact (fetching more pages if needed) and keeps only the group, RSVP, email type and date added — no names or addresses.', fn: async ({ answer, call, args }) => {
+  const chk = (a) => { if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message); return a || {}; };
+  let a = chk(answer); let all = (a.contacts || []).slice(); const lim = Number(args.limit) || 1000; const total = Number(a.count) || all.length;
+  for (let i = 0; i < 20 && all.length < total && (a.contacts || []).length >= lim; i++) { a = chk(await call('contacts_get_contacts', Object.assign({}, args, { offset: all.length }))); all = all.concat(a.contacts || []); }
+  const groups = { '1': 'Artist', '2': 'Venue/Presenter', '3': 'City/Tourism', '4': 'Music Ecosystem' };
+  const personal = /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|comcast|charter|att|bellsouth|sbcglobal|protonmail|proton|verizon|earthlink|embarqmail|mail)\./i;
+  const kind = (dom) => {
+    if (!dom) return 'Other organization';
+    if (personal.test(dom)) return 'Personal';
+    if (/\.edu$|school|k12|btcs\.org$/i.test(dom)) return 'School or university';
+    if (/\.gov$|\.(tn|va|nc)\.us$|(tn|va)\.org$|^(cityof|visit)|tourism/i.test(dom)) return 'Government, city or tourism';
+    return 'Other organization';
+  };
+  return all.map((c) => {
+    const at = c.attributes || {}; const st = at.STAKEHOLDER;
+    const nights = Array.isArray(at.MEETUP_NIGHTS) ? at.MEETUP_NIGHTS : (at.MEETUP_NIGHTS ? [at.MEETUP_NIGHTS] : []);
+    const dom = String(c.email || '').split('@')[1] || '';
+    return { id: String(c.id), group: groups[String(st)] || (st ? String(st) : 'Not set'), rsvpNights: nights.length, emailType: kind(dom.toLowerCase()),
+      created: String(c.createdAt || '').slice(0, 10), blocked: !!c.emailBlacklisted };
+  });
+} });
+
+AMC.regionTowns = ['johnson city', 'kingsport', 'bristol', 'elizabethton', 'jonesborough', 'erwin', 'blountville', 'gray', 'piney flats', 'bluff city', 'colonial heights', 'abingdon', 'fall branch', 'hampton', 'rogersville', 'greeneville', 'emory', 'unicoi', 'mountain city', 'church hill', 'mount carmel', 'limestone', 'telford', 'chuckey', 'damascus', 'glade spring', 'marion', 'gate city', 'weber city', 'big stone gap', 'raven', 'lebanon', 'boone'];
+AMC.isLocal = (city) => { const c = String(city || '').toLowerCase().split(',')[0].trim(); return AMC.regionTowns.includes(c); };
+
+dash.calc('web_audience', {
+  title: 'Website audience',
+  description: 'Where website visitors are, how many return, and what device they use, for the selected dates.',
+  inputs: ['ga_geo', 'ga_tech'],
+  fn: (geo, tech) => {
+    const n = (v) => Number(v) || 0;
+    const known = geo.filter((r) => r.city && r.city !== '(not set)');
+    const knownUsers = known.reduce((s, r) => s + n(r.totalusers), 0);
+    const local = known.filter((r) => AMC.isLocal(r.city)).reduce((s, r) => s + n(r.totalusers), 0);
+    const byCity = d3.rollups(known, (v) => d3.sum(v, (r) => n(r.totalusers)), (r) => r.city + ', ' + r.region).sort((a, b) => b[1] - a[1]);
+    const states = new Set(geo.filter((r) => r.region && r.region !== '(not set)').map((r) => r.region));
+    const ash = geo.filter((r) => /ashburn/i.test(r.city || '')).reduce((s, r) => s + n(r.sessions), 0);
+    const ashU = geo.filter((r) => /ashburn/i.test(r.city || '')).reduce((s, r) => s + n(r.totalusers), 0);
+    const nr = (k) => tech.filter((r) => r.new_vs_returning === k);
+    const sum = (rows, f) => rows.reduce((s, r) => s + n(r[f]), 0);
+    const ret = nr('returning'), nw = nr('new');
+    const classified = sum(ret, 'totalusers') + sum(nw, 'totalusers');
+    const sess = sum(tech, 'sessions');
+    const mob = sum(tech.filter((r) => r.devicecategory === 'mobile'), 'sessions');
+    const rate = (rows) => { const ss = sum(rows, 'sessions'); return ss ? (sum(rows, 'engaged_sessions') / ss) * 100 : 0; };
+    return [{
+      knownUsers, localUsers: local, localShare: knownUsers ? (local / knownUsers) * 100 : 0, outsideUsers: knownUsers - local,
+      topCity: byCity[0] ? byCity[0][0] : '', topCityUsers: byCity[0] ? byCity[0][1] : 0, states: states.size,
+      ashburnSessions: ash, ashburnUsers: ashU,
+      returningUsers: sum(ret, 'totalusers'), returningShare: classified ? (sum(ret, 'totalusers') / classified) * 100 : 0,
+      returningVisitsPer: sum(ret, 'totalusers') ? sum(ret, 'sessions') / sum(ret, 'totalusers') : 0,
+      returningEngRate: rate(ret), newEngRate: rate(nw),
+      mobileShare: sess ? (mob / sess) * 100 : 0, mobileEngRate: rate(tech.filter((r) => r.devicecategory === 'mobile')), desktopEngRate: rate(tech.filter((r) => r.devicecategory === 'desktop')),
+    }];
+  },
+});
+
+dash.calc('aud_cities', {
+  title: 'Top website cities', description: 'The ten cities with the most website visitors in the selected dates.', inputs: ['ga_geo'],
+  fn: (geo) => d3.rollups(geo.filter((r) => r.city && r.city !== '(not set)'), (v) => d3.sum(v, (r) => Number(r.totalusers) || 0), (r) => r.city + ', ' + r.region)
+    .sort((a, b) => b[1] - a[1]).slice(0, 10).map(([label, value]) => ({ label, value, local: AMC.isLocal(label) })),
+});
+dash.calc('aud_states', {
+  title: 'Website visitors by state', description: 'The eight states with the most website visitors in the selected dates.', inputs: ['ga_geo'],
+  fn: (geo) => d3.rollups(geo.filter((r) => r.region && r.region !== '(not set)'), (v) => d3.sum(v, (r) => Number(r.totalusers) || 0), (r) => r.region)
+    .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, value]) => ({ label, value })),
+});
+dash.calc('aud_web_segments', {
+  title: 'Website visitor segments', description: 'Visitors, visits and engaged-visit rate for new vs returning visitors and for mobile vs desktop.', inputs: ['ga_tech'],
+  fn: (tech) => {
+    const n = (v) => Number(v) || 0;
+    const seg = (label, rows) => { const u = rows.reduce((s, r) => s + n(r.totalusers), 0), ss = rows.reduce((s, r) => s + n(r.sessions), 0), e = rows.reduce((s, r) => s + n(r.engaged_sessions), 0);
+      return { segment: label, users: u, sessions: ss, visitsPerUser: u ? ss / u : 0, engagementRate: ss ? (e / ss) * 100 : 0 }; };
+    return [seg('New visitors', tech.filter((r) => r.new_vs_returning === 'new')), seg('Returning visitors', tech.filter((r) => r.new_vs_returning === 'returning')),
+      seg('Mobile', tech.filter((r) => r.devicecategory === 'mobile')), seg('Desktop', tech.filter((r) => r.devicecategory === 'desktop')), seg('Tablet', tech.filter((r) => r.devicecategory === 'tablet'))].filter((r) => r.sessions > 0);
+  },
+});
+
+dash.calc('aud_stakeholders', {
+  title: 'Contacts by stakeholder group', description: 'Master List contacts in each stakeholder group, how many joined in the selected dates, and how many RSVPed to a meetup.', inputs: ['brevo_contacts'],
+  fn: (cs) => {
+    const p = dash.params(); const total = cs.length;
+    return d3.rollups(cs, (v) => ({ value: v.length, added: v.filter((c) => c.created >= p.start && c.created <= p.end).length, rsvps: v.filter((c) => c.rsvpNights > 0).length }), (c) => c.group)
+      .map(([label, o]) => ({ label, value: o.value, share: total ? (o.value / total) * 100 : 0, added: o.added, rsvps: o.rsvps, rsvpRate: o.value ? (o.rsvps / o.value) * 100 : 0 }))
+      .sort((a, b) => b.value - a.value);
+  },
+});
+dash.calc('aud_addr', {
+  title: 'Contacts by email type', description: 'Master List contacts grouped by the kind of email address they use.', inputs: ['brevo_contacts'],
+  fn: (cs) => d3.rollups(cs, (v) => v.length, (c) => c.emailType).map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value),
+});
+dash.calc('email_audience', {
+  title: 'Email audience', description: 'Size and make-up of the AMC Master List, plus contacts added in the selected dates.', inputs: ['brevo_contacts'],
+  fn: (cs) => {
+    const p = dash.params(); const total = cs.length;
+    const g = d3.rollups(cs, (v) => v.length, (c) => c.group).sort((a, b) => b[1] - a[1]);
+    const rs = cs.filter((c) => c.rsvpNights > 0);
+    const byRsvp = d3.rollups(rs, (v) => v.length, (c) => c.group).sort((a, b) => b[1] - a[1]);
+    const added = cs.filter((c) => c.created >= p.start && c.created <= p.end);
+    const addedTop = d3.rollups(added, (v) => v.length, (c) => c.group).sort((a, b) => b[1] - a[1]);
+    const personal = cs.filter((c) => c.emailType === 'Personal').length;
+    const small = g.length ? g[g.length - 1] : null;
+    return [{
+      contacts: total, groups: g.length, topGroup: g[0] ? g[0][0] : '', topGroupCount: g[0] ? g[0][1] : 0, topGroupShare: total && g[0] ? (g[0][1] / total) * 100 : 0,
+      smallGroup: small ? small[0] : '', smallGroupCount: small ? small[1] : 0, smallGroupShare: total && small ? (small[1] / total) * 100 : 0,
+      rsvps: rs.length, rsvpShare: total ? (rs.length / total) * 100 : 0, rsvpTopGroup: byRsvp[0] ? byRsvp[0][0] : '', rsvpTopCount: byRsvp[0] ? byRsvp[0][1] : 0,
+      bothNights: cs.filter((c) => c.rsvpNights > 1).length,
+      newContacts: added.length, newTopGroup: addedTop[0] ? addedTop[0][0] : '', newTopCount: addedTop[0] ? addedTop[0][1] : 0,
+      personalShare: total ? (personal / total) * 100 : 0,
+    }];
+  },
+});
+
+AMC.demo = (rows) => {
+  const n = (v) => Number(v) || 0;
+  const r = rows.filter((x) => x.audience_gender_age_name);
+  const total = r.reduce((s, x) => s + n(x.audience_gender_age_size), 0);
+  const by = (pred) => r.filter(pred).reduce((s, x) => s + n(x.audience_gender_age_size), 0);
+  const ages = d3.rollups(r, (v) => d3.sum(v, (x) => n(x.audience_gender_age_size)), (x) => String(x.audience_gender_age_name).split('.')[1]).sort((a, b) => b[1] - a[1]);
+  const g = (k) => by((x) => String(x.audience_gender_age_name).startsWith(k + '.'));
+  return { total, women: g('F'), men: g('M'), unspecified: g('U'),
+    womenShare: total ? (g('F') / total) * 100 : 0, menShare: total ? (g('M') / total) * 100 : 0,
+    age55Share: total ? (by((x) => /55-64|65\+/.test(x.audience_gender_age_name)) / total) * 100 : 0,
+    under35Share: total ? (by((x) => /13-17|18-24|25-34/.test(x.audience_gender_age_name)) / total) * 100 : 0,
+    topAge: ages[0] ? ages[0][0] : '', topAgeShare: total && ages[0] ? (ages[0][1] / total) * 100 : 0,
+    topSeg: r.slice().sort((a, b) => n(b.audience_gender_age_size) - n(a.audience_gender_age_size))[0] };
+};
+AMC.cityStats = (rows) => {
+  const n = (v) => Number(v) || 0;
+  const r = rows.filter((x) => x.city);
+  const total = r.reduce((s, x) => s + n(x.audience_city_size), 0);
+  const local = r.filter((x) => AMC.isLocal(x.city)).reduce((s, x) => s + n(x.audience_city_size), 0);
+  const top = r.slice().sort((a, b) => n(b.audience_city_size) - n(a.audience_city_size));
+  const outsideTop = top.filter((x) => !AMC.isLocal(x.city))[0];
+  return { cityTotal: total, local, localShare: total ? (local / total) * 100 : 0, topCity: top[0] ? top[0].city : '', topCityCount: top[0] ? n(top[0].audience_city_size) : 0,
+    outsideTopCity: outsideTop ? outsideTop.city : '', outsideTopCount: outsideTop ? n(outsideTop.audience_city_size) : 0,
+    cities: r.length };
+};
+dash.calc('bsn_audience', {
+  title: 'BSN Instagram audience', description: 'Age, gender and location of Bristol Sessions Nights Instagram followers (current snapshot).', inputs: ['bsn_ig_demo', 'bsn_ig_city'],
+  fn: (demo, city) => { const d = AMC.demo(demo), c = AMC.cityStats(city);
+    return [{ followersPlaced: d.total, women: d.women, men: d.men, womenShare: d.womenShare, menShare: d.menShare, age55Share: d.age55Share, under35Share: d.under35Share,
+      topAge: d.topAge, topAgeShare: d.topAgeShare, topSegment: d.topSeg ? d.topSeg.audience_gender_age_name : '', topSegmentCount: d.topSeg ? Number(d.topSeg.audience_gender_age_size) || 0 : 0,
+      localShare: c.localShare, topCity: c.topCity, topCityCount: c.topCityCount, outsideTopCity: c.outsideTopCity, outsideTopCount: c.outsideTopCount, cities: c.cities }]; },
+});
+dash.calc('bsn_aud_cities', {
+  title: 'BSN follower cities', description: 'The ten cities with the most Bristol Sessions Nights Instagram followers.', inputs: ['bsn_ig_city'],
+  fn: (rows) => rows.filter((x) => x.city).map((x) => ({ label: x.city, value: Number(x.audience_city_size) || 0, local: AMC.isLocal(x.city) })).sort((a, b) => b.value - a.value).slice(0, 10),
+});
+dash.calc('amc_audience_ig', {
+  title: 'AMC Instagram audience', description: 'Age, gender and location of AMC Instagram followers, when Instagram shares them (100+ followers).', inputs: ['amc_ig_demo', 'amc_ig_city'],
+  fn: (demo, city) => { const d = AMC.demo(demo), c = AMC.cityStats(city);
+    return [{ followersPlaced: d.total, womenShare: d.womenShare, menShare: d.menShare, age55Share: d.age55Share, under35Share: d.under35Share, topAge: d.topAge, topAgeShare: d.topAgeShare, localShare: c.localShare, topCity: c.topCity }]; },
+});
+
+/* generic horizontal bar chart from a dataset of {label, value, local?} rows */
+dash.draw('bars', (el) => {
+  const id = el.dataset.source; const d = dash.data(id);
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); el.replaceChildren(); return; }
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty amc-error', textContent: 'This data didn’t load.' })); return; }
+  if (d.status !== 'ok' || !d.data.length) { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty', textContent: 'Nothing to show for this range.' })); return; }
+  const rows = d.data; const unit = el.dataset.unit || 'Count';
+  const W = Math.max(260, el.clientWidth), bh = 22, gap = 8;
+  const labelW = Math.min(W * 0.45, 10 + d3.max(rows, (r) => String(r.label).length) * 6.8);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.value) || 1]).range([0, W - labelW - 44]);
+  const H = rows.length * (bh + gap);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.dataset.label || unit);
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`)
+    .attr('data-source', id).attr('data-row', (r, i) => String(i));
+  g.append('text').attr('x', 0).attr('y', bh / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)')
+    .text((r) => (String(r.label).length > 34 ? String(r.label).slice(0, 33) + '…' : r.label));
+  const hasLocal = rows.some((r) => 'local' in r);
+  g.append('rect').attr('x', labelW).attr('height', bh).attr('rx', 2).attr('width', (r) => Math.max(2, x(r.value)))
+    .style('fill', (r, i) => (hasLocal ? (r.local ? 'var(--amc-slate)' : 'var(--amc-cool)') : (i === 0 ? 'var(--amc-slate)' : 'var(--amc-cool)')));
+  g.append('text').attr('x', (r) => labelW + Math.max(2, x(r.value)) + 6).attr('y', bh / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)')
+    .style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums').text((r) => d3.format(',')(r.value));
+  const tip = document.createElement('div'); tip.className = 'amc-tip'; tip.hidden = true;
+  g.on('pointermove', (ev, r) => {
+    const a = document.createElement('div'); a.textContent = r.label + (hasLocal ? (r.local ? ' · Tri-Cities region' : ' · outside the region') : '');
+    const b = document.createElement('div'); const k = document.createElement('span'); k.textContent = unit + ': '; b.append(k, d3.format(',')(r.value));
+    tip.replaceChildren(a, b); tip.hidden = false;
+    const [px, py] = d3.pointer(ev, el); tip.style.left = Math.min(px + 12, el.clientWidth - tip.offsetWidth) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px';
+  }).on('pointerleave', () => { tip.hidden = true; });
+  const kids = [svg.node(), tip];
+  if (hasLocal) { const lg = document.createElement('div'); lg.className = 'amc-stack-legend';
+    lg.innerHTML = '<span><i style="background: var(--amc-slate)"></i>Tri-Cities region</span><span><i style="background: var(--amc-cool)"></i>Elsewhere</span>'; kids.unshift(lg); }
+  el.replaceChildren(...kids);
+});
+
+dash.draw('ga-geo-note', (el) => {
+  const d = dash.data('web_audience');
+  if (d.status !== 'ok' || !d.data[0]) { el.textContent = ''; return; }
+  const W = d.data[0];
+  el.textContent = W.ashburnUsers ? 'Ashburn, Virginia is home to large data centers, so its ' + W.ashburnUsers + ' visitors (' + W.ashburnSessions + ' visits) are most likely automated traffic rather than people.' : '';
+});
+
+dash.draw('aud-web-segments', (el) => {
+  const d = dash.data('aud_web_segments');
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Visitor segments didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok' || !d.data.length) { msg('No visits in this range.'); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.segment;
+    const c = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    tr.append(c(r.segment), c(AMC.fmt(r.users, 'int'), 'r'), c(AMC.fmt(r.sessions, 'int'), 'r'), c(AMC.fmt(r.visitsPerUser, 'dec'), 'r'), c(AMC.fmt(r.engagementRate, 'pct'), 'r')); return tr; }));
+});
+
+dash.draw('aud-xtab', (el) => {
+  const d = dash.data('aud_stakeholders');
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Brevo contacts didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok' || !d.data.length) { msg('No contacts on the list.'); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.label;
+    const c = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    tr.append(c(r.label), c(AMC.fmt(r.value, 'int'), 'r'), c(AMC.fmt(r.share, 'pct'), 'r'), c(AMC.fmt(r.added, 'int'), 'r'), c(AMC.fmt(r.rsvps, 'int'), 'r'), c(AMC.fmt(r.rsvpRate, 'pct'), 'r')); return tr; }));
+});
+
+dash.draw('age-gender', (el) => {
+  const d = dash.data(el.dataset.source);
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); el.replaceChildren(); return; }
+  el.classList.remove('dash-skeleton');
+  if (d.status === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty amc-error', textContent: 'Follower demographics didn’t load.' })); return; }
+  const rows = d.status === 'ok' ? d.data.filter((r) => r.audience_gender_age_name) : [];
+  if (!rows.length) { el.replaceChildren(Object.assign(document.createElement('p'), { className: 'amc-empty', textContent: 'Instagram isn’t sharing follower demographics yet.' })); return; }
+  const order = ['13-17', '18-24', '25-34', '35-44', '45-54', '55-64', '65+'];
+  const keys = [['M', 'Men', 'var(--amc-slate)'], ['F', 'Women', 'var(--amc-gold)'], ['U', 'Not specified', 'var(--amc-cool)']];
+  const data = order.map((age) => { const o = { age }; keys.forEach(([k]) => { const r = rows.find((x) => x.audience_gender_age_name === k + '.' + age); o[k] = r ? Number(r.audience_gender_age_size) || 0 : 0; }); o.total = o.M + o.F + o.U; return o; }).filter((o) => o.total > 0);
+  const W = Math.max(260, el.clientWidth), bh = 22, gap = 8, labelW = 52;
+  const x = d3.scaleLinear().domain([0, d3.max(data, (o) => o.total) || 1]).range([0, W - labelW - 44]);
+  const H = data.length * (bh + gap);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Instagram followers by age and gender');
+  const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (o, i) => `translate(0,${i * (bh + gap)})`);
+  g.append('text').attr('x', 0).attr('y', bh / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text((o) => o.age);
+  keys.forEach(([k, , color], ki) => {
+    g.append('rect').attr('x', (o) => labelW + x(keys.slice(0, ki).reduce((s, [kk]) => s + o[kk], 0))).attr('height', bh).attr('width', (o) => Math.max(0, x(o[k]) - (o[k] ? 1 : 0)))
+      .style('fill', color);
+  });
+  g.append('text').attr('x', (o) => labelW + x(o.total) + 6).attr('y', bh / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums').text((o) => d3.format(',')(o.total));
+  const tip = document.createElement('div'); tip.className = 'amc-tip'; tip.hidden = true;
+  g.on('pointermove', (ev, o) => {
+    const head = document.createElement('div'); head.textContent = 'Age ' + o.age;
+    const lines = keys.map(([k, lab]) => { const dv = document.createElement('div'); const sp = document.createElement('span'); sp.textContent = lab + ': '; dv.append(sp, d3.format(',')(o[k])); return dv; });
+    tip.replaceChildren(head, ...lines); tip.hidden = false;
+    const [px, py] = d3.pointer(ev, el); tip.style.left = Math.min(px + 12, el.clientWidth - tip.offsetWidth) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px';
+  }).on('pointerleave', () => { tip.hidden = true; });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('amc-ig-demo', (el) => {
+  const d = dash.data('amc_audience_ig'); const s = dash.data('social_kpis');
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); el.textContent = ''; return; }
+  el.classList.remove('dash-skeleton');
+  const p = document.createElement('p'); p.style.margin = '0';
+  const R = d.status === 'ok' ? d.data[0] : null;
+  if (R && R.followersPlaced > 0) {
+    AMC.fill(p, ['Instagram places ', AMC.num('amc_audience_ig', 'followersPlaced', 0, R.followersPlaced, 'int'), ' AMC followers: ', AMC.num('amc_audience_ig', 'womenShare', 0, R.womenShare, 'pct'), ' women, ',
+      AMC.num('amc_audience_ig', 'menShare', 0, R.menShare, 'pct'), ' men; the largest age group is ' + R.topAge + ' (', AMC.num('amc_audience_ig', 'topAgeShare', 0, R.topAgeShare, 'pct'), '), and ',
+      AMC.num('amc_audience_ig', 'localShare', 0, R.localShare, 'pct'), ' are in the Tri-Cities region.']);
+  } else {
+    const ig = s.status === 'ok' && s.data[0] ? s.data[0].igFollowers : null;
+    p.className = 'amc-empty';
+    p.textContent = 'Instagram only shares age, gender and location once an account has 100 followers' + (ig ? ' (AMC has ' + ig + ')' : '') + '. This section fills in automatically when AMC reaches that.';
+  }
+  el.replaceChildren(p);
+});
+
+dash.draw('aud-takeaways', (el) => {
+  const ids = ['web_audience', 'email_audience', 'aud_web_segments'];
+  if (ids.some((i) => dash.data(i).status === 'loading')) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const W = dash.data('web_audience').status === 'ok' ? dash.data('web_audience').data[0] : null;
+  const E = dash.data('email_audience').status === 'ok' ? dash.data('email_audience').data[0] : null;
+  const N = AMC.num; const items = []; const add = (a, p) => items.push([a, p]);
+  if (W) {
+    add('Web', ['Most identifiable visitors are local: ', N('web_audience', 'localUsers', 0, W.localUsers, 'int'), ' from the Tri-Cities region vs ', N('web_audience', 'outsideUsers', 0, W.outsideUsers, 'int'), ' elsewhere. The top city is ' + W.topCity + ' (', N('web_audience', 'topCityUsers', 0, W.topCityUsers, 'int'), ' visitors).']);
+    if (W.returningUsers) add('Web', ['Returning visitors are a small, loyal core: ', N('web_audience', 'returningShare', 0, W.returningShare, 'pct'), ' of visitors, averaging ', N('web_audience', 'returningVisitsPer', 0, W.returningVisitsPer, 'dec'), ' visits each, with ', N('web_audience', 'returningEngRate', 0, W.returningEngRate, 'pct'), ' of their visits engaged vs ', N('web_audience', 'newEngRate', 0, W.newEngRate, 'pct'), ' for new visitors.']);
+    add('Web', [N('web_audience', 'mobileShare', 0, W.mobileShare, 'pct'), ' of visits are on mobile, where ', N('web_audience', 'mobileEngRate', 0, W.mobileEngRate, 'pct'), ' of visits are engaged vs ', N('web_audience', 'desktopEngRate', 0, W.desktopEngRate, 'pct'), ' on desktop.']);
+  }
+  if (E) {
+    add('Email', ['The list has ', N('email_audience', 'contacts', 0, E.contacts, 'int'), ' contacts in ', N('email_audience', 'groups', 0, E.groups, 'int'), ' stakeholder groups. ' + E.topGroup + ' is the largest (', N('email_audience', 'topGroupCount', 0, E.topGroupCount, 'int'), '); ' + E.smallGroup + ' is the smallest (', N('email_audience', 'smallGroupCount', 0, E.smallGroupCount, 'int'), ').']);
+    if (E.rsvps) add('Email', [N('email_audience', 'rsvps', 0, E.rsvps, 'int'), ' contacts (', N('email_audience', 'rsvpShare', 0, E.rsvpShare, 'pct'), ') RSVPed to a meetup, most often ' + E.rsvpTopGroup + ' contacts (', N('email_audience', 'rsvpTopCount', 0, E.rsvpTopCount, 'int'), ').']);
+    add('Email', [N('email_audience', 'personalShare', 0, E.personalShare, 'pct'), ' of contacts use a personal email address; the rest use work addresses at schools, city and tourism offices, or organizations.']);
+    if (E.newContacts) add('Email', [N('email_audience', 'newContacts', 0, E.newContacts, 'int'), ' contacts joined in this range, most from the ' + E.newTopGroup + ' group (', N('email_audience', 'newTopCount', 0, E.newTopCount, 'int'), ').']);
+  }
+  const shown = el.dataset.area ? items.filter(([a]) => a === el.dataset.area) : items;
+  if (!shown.length) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'amc-empty', textContent: 'No data loaded yet.' })); return; }
+  el.replaceChildren(...shown.map(([area, parts]) => { const li = document.createElement('li'); const t = document.createElement('span'); t.className = 'amc-tag'; t.dataset.area = area; t.textContent = area; li.append(t, AMC.fill(document.createElement('span'), parts)); return li; }));
+});
+
+dash.draw('aud-actions', (el) => {
+  const ids = ['web_audience', 'email_audience'];
+  if (ids.some((i) => dash.data(i).status === 'loading')) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const W = dash.data('web_audience').status === 'ok' ? dash.data('web_audience').data[0] : null;
+  const E = dash.data('email_audience').status === 'ok' ? dash.data('email_audience').data[0] : null;
+  const N = AMC.num; const c = [];
+  if (E && E.groups > 1) c.push(['Email', 1, 'Split the list by stakeholder group.', [' Brevo can’t show opens and clicks per group while all ', N('email_audience', 'contacts', 0, E.contacts, 'int'), ' contacts share one list. Create a list for each group (Artists, Venues/Presenters, City/Tourism, Music Ecosystem) and send campaigns to all four, so each report shows which groups engage.']]);
+  if (E && E.smallGroupShare < 15) c.push(['Email', 2, 'Recruit more ' + E.smallGroup + ' contacts.', [' Only ', N('email_audience', 'smallGroupCount', 0, E.smallGroupCount, 'int'), ' contacts (', N('email_audience', 'smallGroupShare', 0, E.smallGroupShare, 'pct'), ') are in this group. Ask current partners for introductions and add a sign-up option for them on the site.']]);
+  if (E && E.topGroupShare >= 35) c.push(['Email', 2, 'Write to each group’s interests.', [' ' + E.topGroup + ' contacts make up ', N('email_audience', 'topGroupShare', 0, E.topGroupShare, 'pct'), ' of the list. Once lists are split, send them a version focused on economic and tourism impact, and send artists a version about opportunities and gigs.']]);
+  if (W && W.ashburnUsers) c.push(['Web', 2, 'Filter out automated traffic.', [' ', N('web_audience', 'ashburnSessions', 0, W.ashburnSessions, 'int'), ' visits came from Ashburn, Virginia data centers. Add a data filter in Google Analytics so bots don’t inflate visitor counts.']]);
+  c.push(['Web', 2, 'Turn on Google signals.', [' Website age, gender and interests are missing because Google signals is off. Turn it on in Google Analytics (Admin → Data collection) to see who visitors are, not just where they are.']]);
+  if (W && W.localShare >= 50) c.push(['Web', 3, 'Lean into the local audience.', [' ', N('web_audience', 'localShare', 0, W.localShare, 'pct'), ' of placed visitors are in the Tri-Cities region. Feature local venues, ETSU and upcoming meetups prominently on the home page.']]);
+  else if (W) c.push(['Web', 3, 'Reach beyond the region on purpose.', [' Only ', N('web_audience', 'localShare', 0, W.localShare, 'pct'), ' of placed visitors are local. Decide whether outside visitors are a goal and tailor content for them (artist stories, travel to the region).']]);
+  if (W && W.returningShare && W.returningShare < 30) c.push(['Web', 3, 'Give people a reason to come back.', [' Returning visitors are ', N('web_audience', 'returningShare', 0, W.returningShare, 'pct'), ' of visitors. Post a regular events calendar or artist spotlight so first-time visitors return.']]);
+  if (W && W.mobileShare >= 40 && W.mobileEngRate < W.desktopEngRate - 10) c.push(['Web', 3, 'Improve the mobile experience.', [' Mobile visits are ', N('web_audience', 'mobileShare', 0, W.mobileShare, 'pct'), ' of traffic but less engaged (', N('web_audience', 'mobileEngRate', 0, W.mobileEngRate, 'pct'), ' vs ', N('web_audience', 'desktopEngRate', 0, W.desktopEngRate, 'pct'), ' on desktop). Check that Join and sign-up buttons are easy to tap on a phone.']]);
+  if (E && E.rsvps) c.push(['Email', 4, 'Follow up with meetup RSVPs.', [' ', N('email_audience', 'rsvps', 0, E.rsvps, 'int'), ' contacts RSVPed. Tag them as a segment for a thank-you and first invite to the next meetup.']]);
+  const pick = c.filter((x) => !el.dataset.area || x[0] === el.dataset.area).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  if (!pick.length) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'amc-empty', textContent: 'No data loaded yet.' })); return; }
+  el.replaceChildren(...pick.map(([, , t, parts]) => { const li = document.createElement('li'); const sp = document.createElement('span'); const b = document.createElement('b'); b.textContent = t; sp.append(b); parts.forEach((x) => sp.append(typeof x === 'string' ? document.createTextNode(x) : x)); li.append(sp); return li; }));
+});
+
+dash.draw('bsn-aud-takeaways', (el) => {
+  const d = dash.data('bsn_audience');
+  if (d.status === 'loading') { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const A = d.status === 'ok' ? d.data[0] : null; const N = AMC.num; const items = [];
+  if (A && A.followersPlaced) {
+    items.push(['Instagram', ['The audience skews older: ', N('bsn_audience', 'age55Share', 0, A.age55Share, 'pct'), ' are 55 or over and only ', N('bsn_audience', 'under35Share', 0, A.under35Share, 'pct'), ' are under 35. The largest group is ' + A.topAge + ' (', N('bsn_audience', 'topAgeShare', 0, A.topAgeShare, 'pct'), ').']]);
+    const seg = String(A.topSegment).replace(/^M\./, 'Men ').replace(/^F\./, 'Women ').replace(/^U\./, 'Unspecified ');
+    items.push(['Instagram', ['Men outnumber women (', N('bsn_audience', 'menShare', 0, A.menShare, 'pct'), ' vs ', N('bsn_audience', 'womenShare', 0, A.womenShare, 'pct'), '); the single biggest segment is ' + seg + ' (', N('bsn_audience', 'topSegmentCount', 0, A.topSegmentCount, 'int'), ' followers).']]);
+    items.push(['Instagram', [N('bsn_audience', 'localShare', 0, A.localShare, 'pct'), ' of placed followers are in the Tri-Cities region, led by ' + A.topCity + ' (', N('bsn_audience', 'topCityCount', 0, A.topCityCount, 'int'), '). Outside the region, ' + A.outsideTopCity + ' leads (', N('bsn_audience', 'outsideTopCount', 0, A.outsideTopCount, 'int'), ').']]);
+  }
+  if (!items.length) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'amc-empty', textContent: d.status === 'error' ? 'Follower demographics didn’t load.' : 'Instagram isn’t sharing follower demographics yet.' })); return; }
+  el.replaceChildren(...items.map(([area, parts]) => { const li = document.createElement('li'); const t = document.createElement('span'); t.className = 'amc-tag'; t.dataset.area = area; t.textContent = area; li.append(t, AMC.fill(document.createElement('span'), parts)); return li; }));
+});
+</script>
+
+<script>
+/* Email traffic: where clicks go, devices, and website visits from email */
+AMC.dest = (url) => {
+  let h = '', path = '';
+  try { const u = new URL(url); h = u.hostname.replace(/^www\./, ''); path = u.pathname; } catch (e) { return 'Other'; }
+  if (!h) return 'Other';
+  if (/^hub\.appalachianmusiccollective\.org$/.test(h)) return 'Digital hub (join / profile)';
+  if (/sibforms\.com$/.test(h)) return 'Meetup RSVP form';
+  if (/facebook\.com$/.test(h)) return 'Facebook';
+  if (/instagram\.com$/.test(h)) return 'Instagram';
+  if (/appalachianmusiccollective\.org$|amclive\.org$/.test(h)) return /partner/.test(path) ? 'Partner page' : 'AMC website';
+  return h;
+};
+AMC.shortLink = (url) => { try { const u = new URL(url); return (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, ''); } catch (e) { return String(url); } };
+
+dash.loader('brevo_links', { description: 'One row per link in each sent campaign, with its click count from Brevo’s link report.', fn: ({ answer }) => {
+  if (answer && answer.error) throw new Error(typeof answer.error === 'string' ? answer.error : answer.error.message);
+  const out = [];
+  ((answer && answer.campaigns) || []).forEach((c) => {
+    const ls = (c.statistics && c.statistics.linksStats) || {};
+    Object.entries(ls).forEach(([url, clicks]) => {
+      if (!/^https?:\/\/[^/]+\.[a-z]/i.test(url)) return;
+      out.push({ key: c.id + '|' + url, campaignId: String(c.id), campaign: c.name || '', sentDate: c.sentDate || '', url, clicks: Number(clicks) || 0, tagged: /utm_(source|medium)=/i.test(url) });
+    });
+  });
+  return out;
+} });
+
+dash.loader('brevo_devices', { description: 'For each campaign sent in the range, asks Brevo for its opens and clicks by device.', fn: async ({ answer, call }) => {
+  if (answer && answer.error) throw new Error(typeof answer.error === 'string' ? answer.error : answer.error.message);
+  const out = [];
+  for (const c of ((answer && answer.campaigns) || []).slice(0, 25)) {
+    let one = null;
+    for (let t = 0; t < 2 && !one; t++) { try { one = await call('email_campaign_management_get_email_campaign', { campaignId: c.id, statistics: 'statsByDevice', excludeHtmlContent: true }); } catch (e) { if (t) throw e; } }
+    const dev = (one && one.statistics && one.statistics.statsByDevice) || {};
+    Object.entries(dev).forEach(([cat, systems]) => Object.entries(systems || {}).forEach(([sys, v]) => {
+      out.push({ key: c.id + '|' + cat + '|' + sys, campaignId: String(c.id), campaign: c.name || '', category: cat, system: sys,
+        opens: Number(v.viewed) || 0, uniqueOpens: Number(v.uniqueViews) || 0, clickers: Number(v.clickers) || 0, clicks: Number(v.uniqueClicks) || 0 });
+    }));
+  }
+  return out;
+} });
+
+dash.loader('ga_email_visits', { description: 'Waits for Windsor.ai if needed, then keeps only website visits whose source or medium is email.', fn: async ({ answer, call, args }) => {
+  let a = answer;
+  for (let i = 0; i < 6 && a && a.status === 'pending'; i++) a = await call('get_data', args, { poll: true });
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  if (!a || a.status !== 'done') throw new Error('Windsor.ai is still preparing this report. Refresh in a minute.');
+  return (a.data || []).filter((r) => /email|e-mail|sendinblue|sendib|brevo|newsletter/i.test(String(r.session_source_medium || '')));
+} });
+
+dash.calc('email_link_rows', {
+  title: 'Email clicks by link', description: 'Each link in campaigns sent in the selected dates, its destination and clicks; links with no clicks are left out.', inputs: ['brevo_links'],
+  fn: (rows) => rows.filter((r) => r.clicks > 0).map((r) => ({ key: r.key, campaign: r.campaign, destination: AMC.dest(r.url), link: AMC.shortLink(r.url), clicks: r.clicks, tracked: r.tagged ? 'Yes' : 'No' }))
+    .sort((a, b) => b.clicks - a.clicks),
+});
+dash.calc('email_destinations', {
+  title: 'Email clicks by destination', description: 'Link clicks in the selected dates grouped by where the link goes.', inputs: ['brevo_links'],
+  fn: (rows) => d3.rollups(rows, (v) => d3.sum(v, (r) => r.clicks), (r) => AMC.dest(r.url)).map(([label, value]) => ({ label, value })).filter((r) => r.value > 0).sort((a, b) => b.value - a.value),
+});
+dash.calc('email_device_summary', {
+  title: 'Email opens and clicks by device', description: 'Opens and clickers for campaigns sent in the selected dates, by device type.', inputs: ['brevo_devices'],
+  fn: (rows) => {
+    const lab = (r) => (/^other/i.test(r.system) ? 'Other or unidentified' : r.category === 'desktop' ? (/mac/i.test(r.system) ? 'Desktop · Mac' : /windows/i.test(r.system) ? 'Desktop · Windows' : 'Desktop · other') : r.category === 'mobile' ? (/iphone/i.test(r.system) ? 'Mobile · iPhone' : 'Mobile · Android') : 'Tablet');
+    const g = d3.rollups(rows, (v) => ({ opens: d3.sum(v, (r) => r.opens), clickers: d3.sum(v, (r) => r.clickers) }), lab);
+    const total = d3.sum(g, ([, o]) => o.opens);
+    return g.map(([device, o]) => ({ device, opens: o.opens, openShare: total ? (o.opens / total) * 100 : 0, clickers: o.clickers })).filter((r) => r.opens || r.clickers).sort((a, b) => b.opens - a.opens);
+  },
+});
+dash.calc('email_traffic', {
+  title: 'Email traffic summary', description: 'Total link clicks, the top destination, desktop vs mobile opens, and website visits credited to email, for the selected dates.', inputs: ['brevo_links', 'brevo_devices', 'ga_email_visits'],
+  fn: (links, devs, visits) => {
+    const total = d3.sum(links, (r) => r.clicks);
+    const by = d3.rollups(links, (v) => d3.sum(v, (r) => r.clicks), (r) => AMC.dest(r.url)).sort((a, b) => b[1] - a[1]);
+    const hub = by.filter(([d]) => /hub/i.test(d)).reduce((s, [, n]) => s + n, 0);
+    const site = by.filter(([d]) => /AMC website|Partner page/.test(d)).reduce((s, [, n]) => s + n, 0);
+    const social = by.filter(([d]) => /Facebook|Instagram/.test(d)).reduce((s, [, n]) => s + n, 0);
+    const known = devs.filter((r) => !/^other/i.test(r.system));
+    const opensKnown = d3.sum(known, (r) => r.opens);
+    const desk = d3.sum(known.filter((r) => r.category === 'desktop'), (r) => r.opens);
+    const win = d3.sum(known.filter((r) => /windows/i.test(r.system)), (r) => r.opens);
+    const other = d3.sum(devs.filter((r) => /^other/i.test(r.system)), (r) => r.opens);
+    const allOpens = d3.sum(devs, (r) => r.opens);
+    const untaggedClicks = d3.sum(links.filter((r) => !r.tagged && /AMC website|Partner page|hub/i.test(AMC.dest(r.url))), (r) => r.clicks);
+    const camps = new Set(links.map((r) => r.campaignId));
+    const untaggedCamps = new Set(links.filter((r) => !r.tagged).map((r) => r.campaign));
+    return [{
+      linkClicks: total, campaigns: camps.size, topDest: by[0] ? by[0][0] : '', topDestClicks: by[0] ? by[0][1] : 0, topDestShare: total && by[0] ? (by[0][1] / total) * 100 : 0,
+      hubClicks: hub, hubShare: total ? (hub / total) * 100 : 0, siteClicks: site, socialClicks: social, socialShare: total ? (social / total) * 100 : 0,
+      desktopOpenShare: opensKnown ? (desk / opensKnown) * 100 : 0, windowsOpenShare: opensKnown ? (win / opensKnown) * 100 : 0,
+      mobileOpenShare: opensKnown ? (d3.sum(known.filter((r) => r.category === 'mobile'), (r) => r.opens) / opensKnown) * 100 : 0,
+      otherOpenShare: allOpens ? (other / allOpens) * 100 : 0,
+      siteVisits: d3.sum(visits, (r) => Number(r.sessions) || 0), siteVisitors: d3.sum(visits, (r) => Number(r.totalusers) || 0),
+      untaggedClicks, untaggedCampaigns: Array.from(untaggedCamps).join(', '), untaggedCount: untaggedCamps.size,
+    }];
+  },
+});
+
+dash.draw('email-links', (el) => {
+  const d = dash.data('email_link_rows');
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Brevo link report didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok' || !d.data.length) { msg('No link clicks in this range.'); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.key;
+    const c = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    tr.append(c(r.campaign, 'amc-wrap'), c(r.destination), c(r.link.length > 48 ? r.link.slice(0, 47) + '…' : r.link, 'amc-wrap'), c(AMC.fmt(r.clicks, 'int'), 'r'), c(r.tracked)); return tr; }));
+});
+dash.draw('email-devices', (el) => {
+  const d = dash.data('email_device_summary');
+  const msg = (t, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 4; td.className = cls || 'amc-empty'; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (d.status === 'loading') { msg(''); el.firstChild.firstChild.classList.add('dash-skeleton'); return; }
+  if (d.status === 'error') { msg('Brevo device report didn’t load.', 'amc-empty amc-error'); return; }
+  if (d.status !== 'ok' || !d.data.length) { msg('No opens in this range.'); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.device;
+    const c = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
+    tr.append(c(r.device), c(AMC.fmt(r.opens, 'int'), 'r'), c(AMC.fmt(r.openShare, 'pct'), 'r'), c(AMC.fmt(r.clickers, 'int'), 'r')); return tr; }));
+});
+
+dash.draw('traffic-takeaways', (el) => {
+  const d = dash.data('email_traffic');
+  if (d.status === 'loading') { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const T = d.status === 'ok' ? d.data[0] : null; const N = AMC.num; const items = [];
+  if (T && T.linkClicks) {
+    items.push(['Email', ['Email links were clicked ', N('email_traffic', 'linkClicks', 0, T.linkClicks, 'int'), ' times across ', N('email_traffic', 'campaigns', 0, T.campaigns, 'int'), T.campaigns === 1 ? ' campaign' : ' campaigns', '. The top destination was ' + T.topDest + ' (', N('email_traffic', 'topDestShare', 0, T.topDestShare, 'pct'), ' of clicks).']]);
+    items.push(['Email', ['The digital hub drew ', N('email_traffic', 'hubClicks', 0, T.hubClicks, 'int'), ' clicks, the AMC website ', N('email_traffic', 'siteClicks', 0, T.siteClicks, 'int'), ', and Facebook and Instagram ', N('email_traffic', 'socialClicks', 0, T.socialClicks, 'int'), '.']]);
+  } else if (T) items.push(['Email', ['No email links were clicked in this range.']]);
+  if (T && (T.desktopOpenShare || T.mobileOpenShare)) items.push(['Email', ['People read on desktop: ', N('email_traffic', 'desktopOpenShare', 0, T.desktopOpenShare, 'pct'), ' of identified opens, mostly Windows (', N('email_traffic', 'windowsOpenShare', 0, T.windowsOpenShare, 'pct'), '), which points to work inboxes. ', N('email_traffic', 'otherOpenShare', 0, T.otherOpenShare, 'pct'), ' of all opens came from unidentified systems, likely privacy tools or scanners.']]);
+  if (T) items.push(['Web', ['Google Analytics credits ', N('email_traffic', 'siteVisits', 0, T.siteVisits, 'int'), ' website visits to email in this range.']]);
+  if (!items.length) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'amc-empty', textContent: d.status === 'error' ? 'Email traffic didn’t load.' : 'No data loaded yet.' })); return; }
+  el.replaceChildren(...items.map(([area, parts]) => { const li = document.createElement('li'); const t = document.createElement('span'); t.className = 'amc-tag'; t.dataset.area = area; t.textContent = area; li.append(t, AMC.fill(document.createElement('span'), parts)); return li; }));
+});
+dash.draw('traffic-actions', (el) => {
+  const d = dash.data('email_traffic');
+  if (d.status === 'loading') { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'dash-skeleton' })); return; }
+  const T = d.status === 'ok' ? d.data[0] : null; const N = AMC.num; const c = [];
+  if (T && T.untaggedClicks > 0 && T.siteVisits < T.untaggedClicks) c.push([1, 'Tag every email link.', [' ', N('email_traffic', 'untaggedClicks', 0, T.untaggedClicks, 'int'), ' clicks went to AMC pages through links without campaign tags (' + T.untaggedCampaigns + '), so Google Analytics can’t credit them to email. Turn on Google Analytics tracking in each Brevo campaign’s settings before sending.']]);
+  if (T && T.hubShare >= 40) c.push([2, 'Keep the hub as the main ask.', [' ', N('email_traffic', 'hubShare', 0, T.hubShare, 'pct'), ' of clicks went to the digital hub. Put one clear “Join the hub” button near the top of every email.']]);
+  else if (T && T.linkClicks) c.push([2, 'Make the hub easier to reach.', [' Only ', N('email_traffic', 'hubShare', 0, T.hubShare, 'pct'), ' of clicks went to the hub. Lead with a single “Join the hub” button before other links.']]);
+  if (T && T.desktopOpenShare >= 60) c.push([2, 'Design for Outlook and work inboxes.', [' ', N('email_traffic', 'desktopOpenShare', 0, T.desktopOpenShare, 'pct'), ' of identified opens are on desktop, mostly Windows. Preview each campaign in Outlook before sending, and send on weekday mornings.']]);
+  if (T && T.linkClicks && T.socialShare < 10) c.push([3, 'Drop or shrink social links.', [' Social icons drew ', N('email_traffic', 'socialClicks', 0, T.socialClicks, 'int'), ' clicks. Move them to the footer so they don’t compete with the main ask.']]);
+  const pick = c.sort((a, b) => a[0] - b[0]).slice(0, 3);
+  if (!pick.length) { el.replaceChildren(Object.assign(document.createElement('li'), { className: 'amc-empty', textContent: 'No data loaded yet.' })); return; }
+  el.replaceChildren(...pick.map(([, t, parts]) => { const li = document.createElement('li'); const sp = document.createElement('span'); const b = document.createElement('b'); b.textContent = t; sp.append(b); parts.forEach((x) => sp.append(typeof x === 'string' ? document.createTextNode(x) : x)); li.append(sp); return li; }));
+});
+</script>
+
+<script>
+/* Facebook and Instagram account numbers from Windsor.ai (post rankings stay on Planable) */
+(function () {
+  const windsor = async ({ answer, call, args }) => {
+    let a = answer;
+    for (let i = 0; i < 6 && a && a.status === 'pending'; i++) a = await call('get_data', args, { poll: true });
+    if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+    if (!a || a.status !== 'done') throw new Error('Windsor.ai is still preparing this report. Refresh in a minute.');
+    return a.data || [];
+  };
+  ['fb_daily', 'ig_daily', 'fb_posts'].forEach((id) => dash.loader(id, { description: 'Waits for Windsor.ai if the report is still being prepared, then reads its rows.', fn: windsor }));
+})();
+
+AMC.ids = { amc: { fb: '1162549240282924', ig: '17841442564525884' }, bsn: { fb: '1108735148987686', ig: '17841443532620985' } };
+AMC.accounts = (ids, fbDaily, igDaily, fbPosts, posts, igTrend) => {
+  const n = (v) => Number(v) || 0;
+  const fb = fbDaily.filter((r) => String(r.account_id) === ids.fb).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const ig = igDaily.filter((r) => String(r.account_id) === ids.ig).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const lastVal = (rows, f) => { for (let i = rows.length - 1; i >= 0; i--) if (rows[i][f] !== null && rows[i][f] !== undefined) return n(rows[i][f]); return 0; };
+  const sum = (rows, f) => rows.reduce((s, r) => s + n(r[f]), 0);
+  const fbClicks = fbPosts.filter((r) => String(r.account_id) === ids.fb).reduce((s, r) => s + n(r.post_clicks_by_type_link_clicks), 0);
+  const tr = igTrend.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const igFollowers = tr.length ? n(tr[tr.length - 1].followers) : lastVal(ig, 'followers_count');
+  const fbImp = sum(fb, 'page_impressions'), fbEng = sum(fb, 'page_post_engagements');
+  const igImp = sum(ig, 'views'), igEng = sum(ig, 'total_interactions');
+  return [
+    { page: 'Facebook', followers: lastVal(fb, 'page_fans'), posts: posts.filter((p) => p.platform === 'Facebook').length, reach: sum(fb, 'page_impressions_unique'), impressions: fbImp, engagement: fbEng,
+      engagementRate: fbImp ? (fbEng / fbImp) * 100 : 0, pageViews: sum(fb, 'page_views_total'), linkClicks: fbClicks, lastMetricAt: '' },
+    { page: 'Instagram', followers: igFollowers, posts: posts.filter((p) => p.platform === 'Instagram').length, reach: sum(ig, 'reach_1d'), impressions: igImp, engagement: igEng,
+      engagementRate: igImp ? (igEng / igImp) * 100 : 0, pageViews: null, linkClicks: null, lastMetricAt: '' },
+  ];
+};
+dash.calc('planable_pages', { title: 'AMC social accounts', description: 'AMC Facebook and Instagram followers, reach, impressions, engagement and link clicks for the selected dates, from Windsor.ai.',
+  inputs: ['fb_daily', 'ig_daily', 'fb_posts', 'planable_posts', 'ig_trend'], fn: (a, b, c, d, e) => AMC.accounts(AMC.ids.amc, a, b, c, d, e) });
+dash.calc('bsn_pages', { title: 'BSN social accounts', description: 'Bristol Sessions Nights Facebook and Instagram followers, reach, impressions, engagement and link clicks for the selected dates, from Windsor.ai.',
+  inputs: ['fb_daily', 'ig_daily', 'fb_posts', 'bsn_posts', 'bsn_ig_trend'], fn: (a, b, c, d, e) => AMC.accounts(AMC.ids.bsn, a, b, c, d, e) });
+const fbTrend = (id) => (rows) => rows.filter((r) => String(r.account_id) === id && r.page_fans !== null && r.page_fans !== undefined)
+  .map((r) => ({ date: String(r.date).slice(0, 10), followers: Number(r.page_fans) || 0 })).sort((a, b) => a.date.localeCompare(b.date));
+dash.calc('fb_trend', { title: 'AMC Facebook followers by day', description: 'AMC Facebook page followers each day, from Windsor.ai.', inputs: ['fb_daily'], fn: fbTrend(AMC.ids.amc.fb) });
+dash.calc('bsn_fb_trend', { title: 'BSN Facebook followers by day', description: 'Bristol Sessions Festival Facebook page followers each day, from Windsor.ai.', inputs: ['fb_daily'], fn: fbTrend(AMC.ids.bsn.fb) });
+</script>

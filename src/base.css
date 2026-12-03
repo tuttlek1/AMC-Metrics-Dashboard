@@ -1,0 +1,30 @@
+/* Base tokens the dashboard page expects (light and dark). */
+:root {
+  --color-bg: #f7f8f9; --color-panel: #ffffff; --color-fg: #041e42; --color-fg-muted: #5a6675;
+  --color-border-line: #dde2e7; --color-bad: #b3261e;
+  --cds-text-secondary: #5a6675; --cds-border: #dde2e7; --cds-surface-popover: #ffffff;
+  --cds-shadow-popover: 0 6px 20px rgba(4, 30, 66, 0.14);
+  --cds-chart-axis: #c4ccd4; --cds-chart-grid: #e8ecef; --cds-chart-reference: #8a96a3;
+  --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 18px; --cds-gap-xl: 28px;
+  --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px; --cds-radius: 8px;
+  --cds-font-size-caption: 0.8rem; --cds-font-size-body: 0.95rem; --cds-font-size-heading: 1.15rem; --cds-font-size-title: 1.75rem;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", sans-serif; --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d1520; --color-panel: #16202d; --color-fg: #e8edf2; --color-fg-muted: #a3afbd;
+    --color-border-line: #2a3646; --color-bad: #ff8a80;
+    --cds-text-secondary: #a3afbd; --cds-border: #2a3646; --cds-surface-popover: #1c2735;
+    --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --cds-chart-axis: #3a4758; --cds-chart-grid: #243041; --cds-chart-reference: #7d8a99;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+.page { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+.dash-select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; }
+.dash-skeleton { color: transparent !important; background: linear-gradient(90deg, var(--color-border-line), transparent, var(--color-border-line)); background-size: 200% 100%; animation: amc-shimmer 1.4s infinite; border-radius: 4px; min-height: 1em; }
+@keyframes amc-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }
